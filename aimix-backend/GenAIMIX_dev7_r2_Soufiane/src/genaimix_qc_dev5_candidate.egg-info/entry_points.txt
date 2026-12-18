@@ -1,0 +1,3 @@
+[console_scripts]
+genaimix-qc-dev5 = genaimix_qc_dev5.cli:main
+genaimix-qc-dev5-after-save = genaimix_qc_dev5.worker:main

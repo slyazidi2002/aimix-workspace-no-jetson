@@ -1,0 +1,10 @@
+[0;93m2026-08-04 12:01:09.057617432 [W:onnxruntime:Default, device_discovery.cc:211 DiscoverDevicesForPlatform] GPU device discovery failed: device_discovery.cc:91 ReadFileContents Failed to open file: "/sys/class/drm/card1/device/vendor"[m
+Skipping missing video test: /home/tanya/Documents/uncertainty-fw-ga/data/blindsweep/blindsweeps_processed_fMP4/e8167de4-8026-46e5-8b43-7e160cc316f0_sweep_009.mp4
+Skipping missing video test: /home/tanya/Documents/uncertainty-fw-ga/data/blindsweep/blindsweeps_processed_fMP4/fcbf6769-2e63-4309-9570-ecdb791e9465_sweep_004.mp4
+Skipping missing video test: /home/tanya/Documents/uncertainty-fw-ga/data/blindsweep/blindsweeps_processed_fMP4/26623aa7-7a18-4b54-8268-8497d4835c89_sweep_008.mp4
+Skipping missing video test: /home/tanya/Documents/uncertainty-fw-ga/data/blindsweep/blindsweeps_processed_fMP4/KE-0050414_0_sweep_011.mp4
+Skipping missing video test: /home/tanya/Documents/uncertainty-fw-ga/data/blindsweep/blindsweeps_processed_fMP4/b0ca2194-79ec-4294-bdd5-2fb12b8050bc_sweep_003.mp4
+Skipping missing video test: /home/tanya/Documents/uncertainty-fw-ga/data/blindsweep/blindsweeps_processed_fMP4/b50f418d-8289-4c32-a2c1-926025df9e5c_sweep_000.mp4
+Skipping missing video test: /home/tanya/Documents/uncertainty-fw-ga/data/blindsweep/blindsweeps_processed_fMP4/22616e13-dc1c-4014-b220-4556022c099a_sweep_003.mp4
+Skipping missing video test: /home/tanya/Documents/uncertainty-fw-ga/data/blindsweep/blindsweeps_processed_fMP4/373754e3-42f9-4c94-8e22-d905c4fe77a2_sweep_005.mp4
+[golden-vectors] --check PASSED: {'preprocess': 3, 'selection': 2, 'growth': 9, 'card': 16, 'detector': 0}

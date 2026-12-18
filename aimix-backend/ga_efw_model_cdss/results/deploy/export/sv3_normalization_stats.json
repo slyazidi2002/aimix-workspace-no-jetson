@@ -1,0 +1,66 @@
+{
+  "model": "mnl_joint_src_s1_sigF_g18",
+  "version": "sv3.1",
+  "graph_type": "sweep_pooled_multitask_sigma",
+  "opset": 18,
+  "params": 5829886,
+  "k_frames": 24,
+  "height": 384,
+  "width": 576,
+  "target_mm_per_px": 0.6,
+  "target_mm_per_px_note": "mm per pixel of the 384x576 model input; training stored it as 0.30 in 768x896 npz units (the cache halves the frames)",
+  "ga_mean": 189.7947235107422,
+  "ga_std": 41.94715881347656,
+  "efw_logmean": 6.7813334465026855,
+  "efw_logstd": 0.8092752695083618,
+  "ord_bias": [
+    -2.003675937652588,
+    2.024993419647217
+  ],
+  "growth_z_sga_cut": -1.2815515655446004,
+  "label_source": "CRL-dated (fixed inside the graph)",
+  "sigma_definition": "T: sigma^2 = mean_sweeps(aleatoric) + mean_sweeps(within) + var_sweeps(sweep point predictions)",
+  "conformal_multiplier_95": {
+    "barcelona": {
+      "GA": 0.8526038297767912,
+      "EFW": 1.0135731101267382
+    },
+    "rabai": {
+      "GA": 0.8374510907767797,
+      "EFW": 0.8433057100307646
+    },
+    "pooled": {
+      "GA": 0.8418168499786229,
+      "EFW": 0.8962181548337298
+    }
+  },
+  "referral_rules": {
+    "ga_sigma_cutoff_days": {
+      "barcelona": 17.595037198953158,
+      "rabai": 15.052926730761694,
+      "pooled": 15.562797624264263
+    },
+    "sga_threshold": {
+      "barcelona": 0.0478465600524952,
+      "rabai": 0.42877670451359856,
+      "pooled": null
+    },
+    "sga_gate_min_pred_ga_days": 126.0,
+    "note": "refer if sigma_T (GA) > site cutoff (top 20% of out-of-fold dev scans); SGA does not trigger referral. flag_sga (research-only): predicted GA >= 126.0 d and sga_prob > site threshold (90% specificity, CRL-dated dev; growth z on the INTERGROWTH-21st standard for Hadlock EFW). Other sites: pooled sigma cutoff, not calibrated for that site; no SGA threshold (local calibration needed)"
+  },
+  "note": "calibrated values from experiments/safety-v3/results/calibration_oof.json (out-of-fold dev; growth thresholds and gate from the growth-only retrain on labels from 18 weeks, 2026-10-21); frames scaled to 0.60 mm/px (see README_ENGINEER_sv3.md)",
+  "conformal_multiplier_80": {
+    "barcelona": {
+      "GA": 0.48025079549954186,
+      "EFW": 0.5809505827862127
+    },
+    "rabai": {
+      "GA": 0.5496852622225427,
+      "EFW": 0.5184776613581068
+    },
+    "pooled": {
+      "GA": 0.5344407686751868,
+      "EFW": 0.5373088173232594
+    }
+  }
+}

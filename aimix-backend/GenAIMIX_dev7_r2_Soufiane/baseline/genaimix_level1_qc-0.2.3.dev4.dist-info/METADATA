@@ -1,0 +1,14 @@
+Metadata-Version: 2.4
+Name: genaimix-level1-qc
+Version: 0.2.3.dev4
+Summary: Interpretable research-only technical ultrasound video QC
+Requires-Python: >=3.10
+Requires-Dist: numpy<3,>=2.0
+Requires-Dist: opencv-python<5,>=4.8
+Requires-Dist: pydicom<4,>=3
+Requires-Dist: Pillow>=10
+Requires-Dist: scipy>=1.11
+Requires-Dist: scikit-image>=0.23
+Provides-Extra: validation
+Requires-Dist: jsonschema<5,>=4; extra == "validation"
+Requires-Dist: packaging>=23; extra == "validation"

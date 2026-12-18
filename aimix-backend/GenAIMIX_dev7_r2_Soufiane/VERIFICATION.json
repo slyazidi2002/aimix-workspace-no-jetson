@@ -1,0 +1,162 @@
+{
+  "handoff": "GenAIMIX dev7 r2 supervised software integration",
+  "package_version": "0.2.3.dev7",
+  "schema": "1.2",
+  "platform": {
+    "python": "3.10.12",
+    "system": "Linux",
+    "machine": "x86_64"
+  },
+  "acceptance": {
+    "original_r2_zip": "PASS",
+    "file_checksums": "PASS",
+    "offline_clean_installation": "PASS",
+    "notebook": "PASS",
+    "public_api": "PASS",
+    "cli": "PASS",
+    "worker": "PASS",
+    "schema_1_2": "PASS",
+    "real_vscan_mp4": "PASS",
+    "real_lumify_mp4": "PASS",
+    "messages_and_timestamps": "PASS",
+    "repeat_safeguards": "PASS",
+    "privacy_scan": "PASS",
+    "protected_release_integrity": "PASS"
+  },
+  "regression_tests": {
+    "wrapper_passed": 119,
+    "baseline_passed": 152,
+    "failed": 0
+  },
+  "notebook": {
+    "status": "PASS",
+    "executed_cells": 6,
+    "errors": 0,
+    "notebook_sha256": "15ad771be38f358b17eedcc6bcf49a4acd79fabb36a1dd09fe592be733db7250",
+    "patient_data": false
+  },
+  "source_archive": {
+    "original_zip_sha256": "52f8195affc16c93675aa515e793b99482e9125493a0c62f637e3eddbc0bf921",
+    "zip_crc_pass": true,
+    "checksummed_members": 246,
+    "member_failures": []
+  },
+  "packaging": {
+    "status": "PASS",
+    "unchanged_source_config_example_files": 50,
+    "changed_wheel_members": {
+      "genaimix_level1_qc-0.2.3.dev4-py3-none-any.whl": [
+        "genaimix_qc/_historical/provenance.json",
+        "genaimix_level1_qc-0.2.3.dev4.dist-info/RECORD"
+      ]
+    },
+    "algorithm_changes": false,
+    "threshold_changes": false
+  },
+  "smoke": {
+    "version": "0.2.3.dev7",
+    "api_cli_identical": true,
+    "schema": "1.2",
+    "worker": "COMPLETED",
+    "two_queued_sweeps_correctly_associated": true,
+    "source_unchanged": true,
+    "authorized_appearance_flags": 0,
+    "known_synthetic_brightness_miss": true,
+    "preview_messages": [
+      {
+        "issue": "darkness",
+        "time": "00:02.0 \u2013 00:04.0",
+        "message": "Some images look very dark. Please check image visibility and settings."
+      },
+      {
+        "issue": "detail",
+        "time": "00:02.0 \u2013 00:04.0; 00:06.0 \u2013 00:08.0",
+        "message": "Image detail may be unclear. Please review image clarity."
+      },
+      {
+        "issue": "texture",
+        "time": "00:02.0 \u2013 00:04.0",
+        "message": "Some images have little texture. Please check that the required view is visible."
+      },
+      {
+        "issue": "low_change",
+        "time": "00:02.1 \u2013 00:04.0; 00:06.1 \u2013 00:08.0",
+        "message": "Little image change was detected. Please check playback and sweep completeness."
+      }
+    ]
+  },
+  "real_and_failure_checks": {
+    "Vscan": {
+      "status": "PASS",
+      "input_unchanged": true,
+      "seconds": 8.705,
+      "schema": "1.2",
+      "frames": 150,
+      "objective_codes": [],
+      "authorized_appearance_flags": 0,
+      "experimental_cards": [
+        {
+          "issue": "darkness",
+          "message": "Some images look very dark. Please check image visibility and settings.",
+          "time_label": "00:01.3 \u2013 00:06.4"
+        },
+        {
+          "issue": "irregular_change",
+          "message": "The image changes unevenly. Please check recording continuity.",
+          "time_label": "00:08.3 \u2013 00:08.8"
+        }
+      ],
+      "notice_codes": [
+        "IMAGE_REGION_UNAVAILABLE"
+      ],
+      "unavailable_issues": []
+    },
+    "Lumify": {
+      "status": "PASS",
+      "input_unchanged": true,
+      "seconds": 5.434,
+      "schema": "1.2",
+      "frames": 200,
+      "objective_codes": [],
+      "authorized_appearance_flags": 0,
+      "experimental_cards": [],
+      "notice_codes": [
+        "IMAGE_REGION_UNAVAILABLE"
+      ],
+      "unavailable_issues": [
+        "rapid_change",
+        "irregular_change"
+      ]
+    },
+    "worker_timeout": {
+      "status": "PASS",
+      "job_status": "QC_UNAVAILABLE",
+      "result": null,
+      "error_type": "TimeoutExpired",
+      "input_unchanged": true
+    },
+    "save_completion_guard": {
+      "status": "PASS",
+      "job_status": "NOT_SUBMITTED",
+      "result": null
+    },
+    "invalid_recording": {
+      "status": "PASS",
+      "objective_codes": [
+        "QC_UNAVAILABLE"
+      ],
+      "input_unchanged": true
+    }
+  },
+  "protected_files_unchanged": 1630,
+  "target_hardware_acceptance": "NOT VERIFIED",
+  "clinical_validation": "NOT VERIFIED",
+  "notes": [
+    "The agent socket sandbox prevented the first Jupyter kernel startup; all six cells subsequently passed with local-kernel permission. No code change was needed.",
+    "Source paths in unused dependency provenance metadata were reduced to basenames; RECORD regenerated. No executable code, thresholds or detector configurations changed.",
+    "Automatic masks remain unreviewed; appearance findings remain experimental and noninterruptive. No clinical PASS/FAIL or automatic retake.",
+    "Lumify motion assessments may be unavailable at the existing requested lag; no finding is not evidence of clinical adequacy.",
+    "Offline wheels target Python3.10/Linux x86-64, not verified for ARM/Jetson.",
+    "Executed notebooks and real-recording outputs are excluded from this ZIP."
+  ]
+}

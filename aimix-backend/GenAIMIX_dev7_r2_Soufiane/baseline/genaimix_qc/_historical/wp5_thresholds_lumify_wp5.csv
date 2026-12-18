@@ -1,0 +1,2 @@
+device,n_files,n_participants,var_p10_warn_p5,grad_p10_warn_p5,diff_mean_warn_p5,dyn_median_warn_p5,var_p10_fail_p1,grad_p10_fail_p1,diff_mean_fail_p1,dyn_median_fail_p1,fan_area_fail_low_p1,fan_area_fail_high_p99
+Philips | Lumify,298,37,517.5572937011718,3.6189465403556826,1.6405424058437348,110.425,471.3615283203125,2.9800599122047426,1.4260102927684783,102.97,0.3439377848307291,0.5692902755737305

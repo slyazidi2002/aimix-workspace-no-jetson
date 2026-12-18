@@ -1,0 +1,2 @@
+device,n_files,n_participants,dyn_median_warn_p5,dyn_median_fail_p1,var_p10_warn_p5,var_p10_fail_p1,grad_p10_warn_p5,grad_p10_fail_p1,diff_mean_warn_p5,diff_mean_fail_p1,fan_area_fail_low_p1,fan_area_fail_high_p99
+GE Vscan Air | converted MP4 | experimental,102,9,105.75,77.145,155.14190673828125,117.81391563415528,1.4560014069080354,1.1075511860847473,3.81463383436203,3.4703354597091676,0.525582641259629,0.8806229915903185

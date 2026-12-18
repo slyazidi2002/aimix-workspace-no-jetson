@@ -1,0 +1,8 @@
+# Minimal ONNX Runtime image for edge-cost measurement.
+# Built for both linux/amd64 (constrained-resource proxy) and linux/arm64
+# (functional check only, under QEMU -- see scripts/bench_edge.py on why no
+# timing is reported from the arm64 run).
+FROM python:3.11-slim
+RUN pip install --no-cache-dir onnxruntime numpy
+WORKDIR /work
+ENTRYPOINT ["python", "/work/scripts/bench_edge.py"]

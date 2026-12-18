@@ -1,0 +1,178 @@
+apply plugin: 'com.android.application'
+apply plugin: 'com.chaquo.python'
+
+android {
+    namespace = "com.aimix.app"
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "com.aimix.app"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode 1
+        versionName "1.0"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        ndk {
+            // The Galaxy A21 (and every current phone) is 64-bit ARM; Chaquopy wheels exist for this ABI.
+            // For an x86_64 emulator test build: ./gradlew assembleDebug -PaimixAbis=arm64-v8a,x86_64
+            abiFilters(*((project.findProperty("aimixAbis") ?: "arm64-v8a").toString().split(",")))
+        }
+        aaptOptions {
+             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+            ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+repositories {
+    flatDir{
+        dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation project(':capacitor-android')
+    testImplementation "junit:junit:$junitVersion"
+    androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
+    androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
+    implementation project(':capacitor-cordova-android-plugins')
+    // ONNX Runtime for the on-device models, used from Python through the onnxruntime shim
+    // (app/src/main/python/onnxruntime + OrtBridge.java). Same version as the desktop wheel the models were checked on.
+    implementation 'com.microsoft.onnxruntime:onnxruntime-android:1.32.0'
+}
+
+// =====================================================================================================
+// ON-DEVICE AI BACKEND (formerly the Jetson): embedded Python + the aimix-backend folder
+// =====================================================================================================
+chaquopy {
+    defaultConfig {
+        // 3.10: the only Python version with Android wheels for every native package below (Chaquopy index)
+        version = "3.10"
+        // A Python 3.10 on the build machine (runs pip). Set AIMIX_BUILD_PYTHON to its path if python3.10
+        // is not on the PATH.
+        def buildPy = System.getenv("AIMIX_BUILD_PYTHON")
+        if (buildPy) buildPython(buildPy)
+        pip {
+            // Native packages: the versions available in Chaquopy's index for Python 3.10 / arm64
+            install "numpy==1.23.3"        // scipy 1.8.1 (the only Android build for 3.10) needs numpy < 1.25
+            install "opencv-python==4.5.1.48"
+            install "scipy==1.8.1"
+            install "scikit-image==0.18.3"
+            install "pillow==11.0.0"
+            install "psutil==7.1.3"
+            // Pure-Python packages. pydantic 2 needs pydantic-core (Rust, no Android wheel) -> pydantic 1 + the
+            // last FastAPI that supports it.
+            install "fastapi==0.99.1"
+            install "pydantic==1.10.27"
+            install "uvicorn==0.30.6"
+            install "python-multipart==0.0.9"
+            install "pydicom==3.0.1"
+        }
+        // The models and the QC package open files next to their .py files; aimix-backend is therefore
+        // shipped as plain assets (below), not as Chaquopy source.
+    }
+}
+
+// Copies the runtime part of ../../../aimix-backend (code + ONNX models, ~90 MB) into the APK assets under
+// aimix_home/, with a file list that BackendService uses to copy it to the phone's storage on first launch.
+// Also the on-device RAG: llm_local.py (llama-server client), kb_store.py + kb_numpy/ (the knowledge base, embedded
+// in advance by tools/build_kb_numpy.py), the MiniLM embedder with bert_wordpiece.py (no `tokenizers` wheel).
+// Not shipped: chroma_db (replaced by kb_numpy), tests, benchmarks, test vectors, wheelhouse, videos, .gguf models.
+def aimixBackendDir = rootProject.file("../../aimix-backend")
+def aimixAssetsDir = layout.buildDirectory.dir("generated/aimix_assets")
+
+def stageAimixBackend = tasks.register("stageAimixBackend", Sync) {
+    from(aimixBackendDir) {
+        include "main.py", "dicom_decode.py", "onnx_minilm.py", "android_compat.py"
+        include "llm_local.py", "kb_store.py", "bert_wordpiece.py", "knowledge_base_v4_qwen2.5_7b.json"
+        include "kb_numpy/kb.json", "kb_numpy/kb.npz"
+        include "local_minilm_onnx/model.onnx", "local_minilm_onnx/tokenizer.json"
+        include "ga_efw_model_cdss/src/**"
+        include "ga_efw_model_cdss/results/deploy/export/*.onnx"
+        include "ga_efw_model_cdss/results/deploy/export/*.json"
+        include "ga_efw_model_cdss/results/deploy/export/*.csv"
+        include "v0.2.4/**"
+        include "placenta_position_ap_v1/position/**", "placenta_position_ap_v1/selector/**"
+        include "GenAIMIX_dev7_r2_Soufiane/src/**", "GenAIMIX_dev7_r2_Soufiane/baseline/**"
+        include "GenAIMIX_dev7_r2_Soufiane/configs/**", "GenAIMIX_dev7_r2_Soufiane/MESSAGE_CATALOG.json"
+        exclude "v0.2.4/test_vectors/**"
+        exclude "**/__pycache__/**", "**/*.pyc"
+    }
+    into aimixAssetsDir.map { it.dir("aimix_home") }
+    includeEmptyDirs = false
+    // Some sources are read-only (v0.2.4/*.py): keep the copies writable so the next build can replace them
+    filePermissions { user { read = true; write = true } }
+    doLast {
+        def root = aimixAssetsDir.get().dir("aimix_home").asFile
+        def files = []
+        root.eachFileRecurse(groovy.io.FileType.FILES) { f ->
+            def rel = root.toPath().relativize(f.toPath()).toString().replace('\\', '/')
+            if (rel != "filelist.txt") files << rel
+        }
+        if (!files.contains("main.py")) throw new GradleException("aimix-backend not found at ${aimixBackendDir}")
+        new File(root, "filelist.txt").text = files.sort().join("\n") + "\n"
+        logger.lifecycle("AIMIX backend staged: ${files.size()} files")
+    }
+}
+
+android.sourceSets.main.assets.srcDirs += aimixAssetsDir
+
+// llama.cpp's llama-server (the on-device LLM, started by aimix-backend/llm_local.py) and its libraries, from the
+// prebuilt Android release in ../../llm_android/bin/llama-bXXXXX (or -PaimixLlamaDir=...). Android only lets an
+// app execute files from its native library folder, so the executable is packaged as a "library" named
+// libllama_server.so, next to the ggml/llama libraries it loads (ggml picks the CPU variant at run time:
+// armv8.0 on the A21s, armv9.2 on the A56). Skipped (LLM stays mocked) if the folder is missing.
+def aimixLlamaDir = { ->
+    def p = project.findProperty("aimixLlamaDir")
+    if (p) return file(p)
+    def dirs = rootProject.file("../../llm_android/bin").listFiles()?.findAll { it.isDirectory() && it.name.startsWith("llama-b") }
+    return dirs ? dirs.sort { it.name }.last() : null
+}()
+def aimixJniDir = layout.buildDirectory.dir("generated/aimix_jni")
+def stageLlamaServer = tasks.register("stageLlamaServer", Sync) {
+    into aimixJniDir.map { it.dir("arm64-v8a") }
+    if (aimixLlamaDir != null && new File(aimixLlamaDir, "llama-server").isFile()) {
+        from(aimixLlamaDir) {
+            include "llama-server", "libllama-server-impl.so", "libllama-common.so", "libmtmd.so", "libllama.so"
+            include "libggml.so", "libggml-base.so", "libggml-cpu-android_*.so"
+            rename(/^llama-server$/, "libllama_server.so")      // whole name only (not libllama-server-impl.so)
+        }
+        doLast { logger.lifecycle("llama-server staged from ${aimixLlamaDir}") }
+    } else {
+        doLast { logger.warn("llama-server not found (../../llm_android/bin/llama-b*): the APK keeps the LLM mocked") }
+    }
+}
+android.sourceSets.main.jniLibs.srcDirs += aimixJniDir
+// Native libraries must be extracted to the phone's storage (not read from inside the APK) so that
+// libllama_server.so can be executed.
+android.packaging.jniLibs.useLegacyPackaging = true
+tasks.named("preBuild") { dependsOn stageAimixBackend, stageLlamaServer }
+
+apply from: 'capacitor.build.gradle'
+
+try {
+    def servicesJSON = file('google-services.json')
+    if (servicesJSON.text) {
+        apply plugin: 'com.google.gms.google-services'
+    }
+} catch(Exception e) {
+    logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
+}
+
+configurations.all {
+    resolutionStrategy {
+        force 'androidx.activity:activity:1.10.0'
+        force 'androidx.core:core-ktx:1.15.0'
+        force 'androidx.core:core:1.15.0'
+    }
+}

@@ -1,0 +1,46 @@
+[
+  {
+    "file": "vector_5x5_1.npz",
+    "path": "5x5",
+    "p_non_cephalic": 0.0002354801106697523,
+    "prediction": "cephalic",
+    "part_logits": {
+      "segment5": -10.091526442823845,
+      "spinemap_headspine": -6.615770749153541
+    },
+    "level": "cephalic"
+  },
+  {
+    "file": "vector_5x5_2.npz",
+    "path": "5x5",
+    "p_non_cephalic": 0.011434160000612701,
+    "prediction": "cephalic",
+    "part_logits": {
+      "segment5": -7.0104423751265195,
+      "spinemap_headspine": -1.908857385293472
+    },
+    "level": "cephalic"
+  },
+  {
+    "file": "vector_3x3_1.npz",
+    "path": "3x3",
+    "p_non_cephalic": 9.279860483688617e-05,
+    "prediction": "cephalic",
+    "part_logits": {
+      "pa_emb5": -14.622630730608375,
+      "pa_map5": -3.94734156831066
+    },
+    "level": "cephalic"
+  },
+  {
+    "file": "vector_3x3_2.npz",
+    "path": "3x3",
+    "p_non_cephalic": 0.9010737332284708,
+    "prediction": "non-cephalic",
+    "part_logits": {
+      "pa_emb5": 4.4792568934855,
+      "pa_map5": -0.060832300326977506
+    },
+    "level": "non-cephalic"
+  }
+]

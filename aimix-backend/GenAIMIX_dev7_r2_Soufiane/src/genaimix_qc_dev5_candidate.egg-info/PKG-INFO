@@ -1,0 +1,8 @@
+Metadata-Version: 2.4
+Name: genaimix-qc-dev5-candidate
+Version: 0.2.3.dev7
+Summary: Dev7 experimental fixed-region QC with preserved dev6 decisions
+Requires-Python: >=3.10
+Requires-Dist: genaimix-level1-qc==0.2.3.dev4
+Provides-Extra: validation
+Requires-Dist: jsonschema<5,>=4; extra == "validation"

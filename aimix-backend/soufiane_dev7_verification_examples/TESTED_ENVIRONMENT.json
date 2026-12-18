@@ -1,0 +1,14 @@
+{
+  "python": "3.10.12 (main, Mar  3 2026, 11:56:32) [GCC 11.4.0]",
+  "platform": "Linux-6.8.0-85-generic-x86_64-with-glibc2.35",
+  "architecture": "x86_64",
+  "opencv_runtime": "4.13.0",
+  "dependencies": {
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "opencv-python": "4.13.0.92",
+    "pydicom": "3.0.2",
+    "Pillow": "12.2.0",
+    "jsonschema": "4.26.0"
+  }
+}

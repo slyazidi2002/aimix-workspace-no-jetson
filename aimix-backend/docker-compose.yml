@@ -1,0 +1,66 @@
+version: '3.8'
+
+services:
+  # 1. THE LLM ENGINE
+  ollama:
+    image: dustynv/ollama:r36.4-cu129-24.04
+    container_name: aimix_ollama
+    runtime: nvidia
+    privileged: true
+    restart: unless-stopped
+    # The default /start_ollama entrypoint backgrounds the server and returns,
+    # which is fine for an interactive `-it` session but exits immediately
+    # under docker-compose (no tty to keep PID 1 alive). Run the server
+    # directly in the foreground instead so the container stays up.
+    command: ["/bin/ollama", "serve"]
+    ports:
+      - "11434:11434"
+    environment:
+      - OLLAMA_HOST=0.0.0.0
+      - OLLAMA_LOGS=/tmp/ollama.log
+      - OLLAMA_MODELS=/data/models/ollama/models
+      - OLLAMA_CONTEXT_LENGTH=2048
+      # THE OLLAMA FIX: Give it permission to use the Jetson's GPU!
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=all
+      - MOCK_RAG=0
+    volumes:
+      - ollama_models:/data/models/ollama/models
+
+  # 2. YOUR PYTHON BACKEND
+  backend:
+    build:
+      context: .
+      network: host
+    container_name: aimix_backend
+    runtime: nvidia
+    privileged: true
+    # Come back by itself after a crash / reboot of the Jetson (the ollama service already did)
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    depends_on:
+      - ollama
+    environment:
+      # Use internal Docker DNS to talk directly to the ollama container
+      - OLLAMA_HOST=http://ollama:11434
+      - TORCH_HOME=/data/models/torch
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=all
+      # THE BACKEND FIX: Putting the ChromaDB muzzle back on!
+      - ANONYMIZED_TELEMETRY=False
+      - GRPC_POLL_STRATEGY=epoll1
+      # --- NEW: Hugging Face Token to speed up tokenizer downloads ---
+      - MOCK_RAG=0
+      - SWEEP_DEPTH_CM_10=16
+      - SWEEP_DEPTH_CM_6=16
+    volumes:
+      - .:/app
+      - ./chroma_db:/app/chroma_db
+      # --- NEW: Cache PyTorch models so they only download on the very first boot ---
+      - torch_cache:/data/models/torch
+      - ./ga_efw_model_cdss:/app/ga_efw_model_cdss:ro   # NEW
+
+volumes:
+  ollama_models:
+  torch_cache:

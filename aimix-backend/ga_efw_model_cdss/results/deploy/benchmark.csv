@@ -1,0 +1,2 @@
+checkpoint,device,total_params,trainable_params,model_size_mb,flops,latency_median_ms,latency_p90_ms
+/home/tanya/Documents/uncertainty-fw-ga/results/checkpoints/deployed_final_efficientnet_b0_waa.pt,cpu,4336131,4336131,16.701717376708984,,111.7846891283989,117.44082644581796

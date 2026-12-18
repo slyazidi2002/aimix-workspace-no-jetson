@@ -1,0 +1,20 @@
+{
+  "qc_version": "0.2.3.dev7",
+  "display_revision": "r2",
+  "schema_version": "1.2",
+  "source_zip": "GenAIMIX_0.2.3.dev7_Supervised_Preview_r2.zip",
+  "source_zip_sha256": "52f8195affc16c93675aa515e793b99482e9125493a0c62f637e3eddbc0bf921",
+  "dev7_wheel_sha256": "4cb668f5b8689573bc85a8cbc8b1055bcc379eed8986d1e4a5e49301339ad89a",
+  "packaging_only_redaction": {
+    "dependency_wheel": "genaimix_level1_qc-0.2.3.dev4-py3-none-any.whl",
+    "original_sha256": "c2eadb5db49eead24cb05b88e15009464be2f0a99f4f03379cc0fd20f63f6703",
+    "distributable_sha256": "2310679a2ccc6a6dfd67a909f4b97ab53b0bd3e405da0967d7bad1344732cba2",
+    "changed_members": [
+      "genaimix_qc/_historical/provenance.json",
+      "genaimix_level1_qc-0.2.3.dev4.dist-info/RECORD"
+    ],
+    "change": "Four historical source locations reduced to basenames; wheel RECORD regenerated. Provenance hashes retained; this metadata is not read by runtime code."
+  },
+  "all_executable_code_thresholds_and_detector_configurations_unchanged": true,
+  "synthetic_demo_sha256": "0a4edc23d3be08c46ae828ee1719f6e488f137609a32da2406d75efc6d298a99"
+}

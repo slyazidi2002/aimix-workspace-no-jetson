@@ -1,0 +1,15 @@
+{
+  "enabled": true,
+  "nurse_review_enabled": false,
+  "nurse_issues": [],
+  "issue_methods": {
+    "darkness": "baseline",
+    "brightness": "baseline",
+    "contrast": "fusion",
+    "detail": "fusion",
+    "texture": "adaptive",
+    "low_change": "fusion",
+    "rapid_change": "fusion",
+    "irregular_change": "fusion"
+  }
+}

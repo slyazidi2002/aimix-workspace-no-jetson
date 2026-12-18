@@ -1,0 +1,5110 @@
+[
+  {
+    "file": "blackout.mp4",
+    "sha256": "601762be5e8dc06cf7e4d6077049de1adbfdfe3a054716682f3769856cecc42d",
+    "deterministic_reanalysis": true,
+    "expected": {
+      "baseline_status": "MEASURED",
+      "schema_version": "1.2",
+      "frames": 180,
+      "duration_s": 12.0,
+      "region": "full_frame_region_unavailable",
+      "cone_status": "UNAVAILABLE",
+      "objective_recording_flags": [
+        {
+          "reason_code": "BLANK_IMAGES_DETECTED",
+          "message": "Blank images were detected. Please review this section.",
+          "action": "REVIEW_RECORDING",
+          "check_completed": true,
+          "measured_value": 29,
+          "interval": {
+            "start_frame": 31,
+            "end_frame_inclusive": 59,
+            "start_s": 2.0666666666666664,
+            "end_s_exclusive": 4.0,
+            "duration_s": 1.9333333333333336
+          },
+          "intervals": [
+            {
+              "start_frame": 31,
+              "end_frame_inclusive": 59,
+              "start_s": 2.0666666666666664,
+              "end_s_exclusive": 4.0,
+              "duration_s": 1.9333333333333336
+            }
+          ],
+          "technical_evidence": {
+            "definition": "Every native decoded pixel is zero; reviewed-region observations require genuine grayscale input.",
+            "measurement_scopes": [
+              "full_native_frame"
+            ],
+            "source_events": [
+              {
+                "scope": "full_native_frame",
+                "event": {
+                  "type": "all_black_frames",
+                  "start_frame": 31,
+                  "end_frame_inclusive": 59,
+                  "start_s": 2.0666666666666664,
+                  "end_s_exclusive": 4.0,
+                  "duration_s": 1.9333333333333336,
+                  "validation_status": "OBJECTIVE_PIXEL_OBSERVATION",
+                  "method": "All decoded OpenCV BGR channels; full frame, before grayscale conversion"
+                }
+              }
+            ],
+            "units": "unique affected frames"
+          },
+          "repeat_recommended": false,
+          "limitations": [
+            "Pixel observation only; does not establish signal-loss cause or need to repeat.",
+            "Overlays or a nonzero black level can hide a blank imaging field; unreviewed masks cannot trigger this flag."
+          ]
+        }
+      ],
+      "nurse_review_flags": [],
+      "recording_assessment_notices": [
+        {
+          "reason_code": "IMAGE_REGION_UNAVAILABLE",
+          "message": "Imaging region could not be verified. Check the saved video and contact technical support if needed.",
+          "action": "QC_UNAVAILABLE",
+          "check_completed": false,
+          "measured_value": null,
+          "interval": null,
+          "intervals": [],
+          "technical_evidence": {
+            "region_status": "UNSUPPORTED",
+            "region_evidence": {
+              "status": "UNSUPPORTED",
+              "reason": "No reviewed region or supported pilot layout; full-frame measurements retained"
+            }
+          },
+          "repeat_recommended": false,
+          "limitations": [
+            "Noninterruptive availability notice, not a failed recording.",
+            "Full-frame checks remain available; unreviewed geometry cannot justify appearance alerts."
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "issue": "contrast",
+          "label": "Experimental QC",
+          "message": "Image contrast may be low. Please check that the required view is visible.",
+          "intervals": [
+            {
+              "start_frame": 0,
+              "end_frame_inclusive": 5,
+              "start_s": 0.0,
+              "end_s_exclusive": 0.4,
+              "duration_s": 0.4
+            },
+            {
+              "start_frame": 60,
+              "end_frame_inclusive": 72,
+              "start_s": 4.0,
+              "end_s_exclusive": 4.866666666666666,
+              "duration_s": 0.8666666666666663
+            }
+          ],
+          "time_label": "00:00.0 \u2013 00:00.4; 00:04.0 \u2013 00:04.9",
+          "event_count": 2,
+          "finding_indices": [
+            0,
+            1
+          ],
+          "display_role": "NONINTERRUPTIVE_RESEARCH_PREVIEW",
+          "suggested_check": "Image contrast may be low. Please check that the required view is visible.",
+          "repeat_recommended": false,
+          "automatic_repeat": false,
+          "authorized_clinical_warning": false,
+          "measurement_region": "full_frame_region_unavailable",
+          "region_reliability": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "issue": "texture",
+          "label": "Experimental QC",
+          "message": "Some images have little texture. Please check that the required view is visible.",
+          "intervals": [
+            {
+              "start_frame": 30,
+              "end_frame_inclusive": 59,
+              "start_s": 2.0,
+              "end_s_exclusive": 4.0,
+              "duration_s": 2.0
+            }
+          ],
+          "time_label": "00:02.0 \u2013 00:04.0",
+          "event_count": 1,
+          "finding_indices": [
+            2
+          ],
+          "display_role": "NONINTERRUPTIVE_RESEARCH_PREVIEW",
+          "suggested_check": "Some images have little texture. Please check that the required view is visible.",
+          "repeat_recommended": false,
+          "automatic_repeat": false,
+          "authorized_clinical_warning": false,
+          "measurement_region": "full_frame_region_unavailable",
+          "region_reliability": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "issue": "low_change",
+          "label": "Experimental QC",
+          "message": "Little image change was detected. Please check playback and sweep completeness.",
+          "intervals": [
+            {
+              "start_frame": 31,
+              "end_frame_inclusive": 59,
+              "start_s": 2.0666666666666664,
+              "end_s_exclusive": 4.0,
+              "duration_s": 1.9333333333333336
+            }
+          ],
+          "time_label": "00:02.1 \u2013 00:04.0",
+          "event_count": 1,
+          "finding_indices": [
+            3
+          ],
+          "display_role": "NONINTERRUPTIVE_RESEARCH_PREVIEW",
+          "suggested_check": "Little image change was detected. Please check playback and sweep completeness.",
+          "repeat_recommended": false,
+          "automatic_repeat": false,
+          "authorized_clinical_warning": false,
+          "measurement_region": "full_frame_region_unavailable",
+          "region_reliability": "INSUFFICIENT_EVIDENCE"
+        }
+      ],
+      "findings": [
+        {
+          "reason_code": "EXPERIMENTAL_CONTRAST_REVIEW",
+          "message": "Image contrast may be low. Please check that the required view is visible.",
+          "interval": {
+            "start_frame": 0,
+            "end_frame_inclusive": 5,
+            "start_s": 0.0,
+            "end_s_exclusive": 0.4,
+            "duration_s": 0.4
+          },
+          "measurement_region": "full_frame_region_unavailable",
+          "authorized_clinical_warning": false,
+          "repeat_recommended": false
+        },
+        {
+          "reason_code": "EXPERIMENTAL_CONTRAST_REVIEW",
+          "message": "Image contrast may be low. Please check that the required view is visible.",
+          "interval": {
+            "start_frame": 60,
+            "end_frame_inclusive": 72,
+            "start_s": 4.0,
+            "end_s_exclusive": 4.866666666666666,
+            "duration_s": 0.8666666666666663
+          },
+          "measurement_region": "full_frame_region_unavailable",
+          "authorized_clinical_warning": false,
+          "repeat_recommended": false
+        },
+        {
+          "reason_code": "EXPERIMENTAL_TEXTURE_REVIEW",
+          "message": "Some images have little texture. Please check that the required view is visible.",
+          "interval": {
+            "start_frame": 30,
+            "end_frame_inclusive": 59,
+            "start_s": 2.0,
+            "end_s_exclusive": 4.0,
+            "duration_s": 2.0
+          },
+          "measurement_region": "full_frame_region_unavailable",
+          "authorized_clinical_warning": false,
+          "repeat_recommended": false
+        },
+        {
+          "reason_code": "EXPERIMENTAL_LOW_CHANGE_REVIEW",
+          "message": "Little image change was detected. Please check playback and sweep completeness.",
+          "interval": {
+            "start_frame": 31,
+            "end_frame_inclusive": 59,
+            "start_s": 2.0666666666666664,
+            "end_s_exclusive": 4.0,
+            "duration_s": 1.9333333333333336,
+            "supporting_intervals": [
+              {
+                "start_frame": 31,
+                "end_frame_inclusive": 59,
+                "start_s": 2.0666666666666664,
+                "end_s_exclusive": 4.0,
+                "duration_s": 1.9333333333333336,
+                "evidence_type": "OBSERVED_EXACT_PIXEL_REPEAT",
+                "interpretation": "Exact decoded repetition; freeze cause and clinical significance unknown"
+              },
+              {
+                "start_frame": 32,
+                "end_frame_inclusive": 59,
+                "start_s": 2.1333333333333333,
+                "end_s_exclusive": 4.0,
+                "duration_s": 1.8666666666666667,
+                "evidence_type": "CANDIDATE_RELATIVE_LOW_CHANGE"
+              }
+            ],
+            "evidence_type": "MIXED_OBSERVATION_AND_CANDIDATE",
+            "pair_evidence": [
+              {
+                "end_frame": 31,
+                "end_s": 2.0666666666666664,
+                "start_s": 1.9333333333333333,
+                "achieved_lag_s": 0.13333333333333308,
+                "mae": 122.04573822021484
+              },
+              {
+                "end_frame": 32,
+                "end_s": 2.1333333333333333,
+                "start_s": 2.0,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 1.0
+              },
+              {
+                "end_frame": 33,
+                "end_s": 2.2,
+                "start_s": 2.0666666666666664,
+                "achieved_lag_s": 0.13333333333333375,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 34,
+                "end_s": 2.2666666666666666,
+                "start_s": 2.1333333333333333,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 35,
+                "end_s": 2.3333333333333335,
+                "start_s": 2.2,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 36,
+                "end_s": 2.4,
+                "start_s": 2.2666666666666666,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 37,
+                "end_s": 2.466666666666667,
+                "start_s": 2.3333333333333335,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 38,
+                "end_s": 2.533333333333333,
+                "start_s": 2.4,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 39,
+                "end_s": 2.6,
+                "start_s": 2.466666666666667,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 40,
+                "end_s": 2.6666666666666665,
+                "start_s": 2.533333333333333,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 41,
+                "end_s": 2.7333333333333334,
+                "start_s": 2.6,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 42,
+                "end_s": 2.8,
+                "start_s": 2.6666666666666665,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 43,
+                "end_s": 2.8666666666666667,
+                "start_s": 2.7333333333333334,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 44,
+                "end_s": 2.933333333333333,
+                "start_s": 2.8,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 45,
+                "end_s": 3.0,
+                "start_s": 2.8666666666666667,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 46,
+                "end_s": 3.0666666666666664,
+                "start_s": 2.933333333333333,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 47,
+                "end_s": 3.1333333333333333,
+                "start_s": 3.0,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 48,
+                "end_s": 3.2,
+                "start_s": 3.0666666666666664,
+                "achieved_lag_s": 0.13333333333333375,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 49,
+                "end_s": 3.2666666666666666,
+                "start_s": 3.1333333333333333,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 50,
+                "end_s": 3.3333333333333335,
+                "start_s": 3.2,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 51,
+                "end_s": 3.4,
+                "start_s": 3.2666666666666666,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 52,
+                "end_s": 3.466666666666667,
+                "start_s": 3.3333333333333335,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 53,
+                "end_s": 3.533333333333333,
+                "start_s": 3.4,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 54,
+                "end_s": 3.6,
+                "start_s": 3.466666666666667,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 55,
+                "end_s": 3.6666666666666665,
+                "start_s": 3.533333333333333,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 56,
+                "end_s": 3.7333333333333334,
+                "start_s": 3.6,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 57,
+                "end_s": 3.8,
+                "start_s": 3.6666666666666665,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 58,
+                "end_s": 3.8666666666666667,
+                "start_s": 3.7333333333333334,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 59,
+                "end_s": 3.933333333333333,
+                "start_s": 3.8,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              }
+            ]
+          },
+          "measurement_region": "full_frame_region_unavailable",
+          "authorized_clinical_warning": false,
+          "repeat_recommended": false
+        }
+      ],
+      "assessments": [
+        {
+          "issue": "darkness",
+          "method": "baseline",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "brightness",
+          "method": "baseline",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "contrast",
+          "method": "fusion",
+          "status": "CANDIDATE",
+          "event_count": 2,
+          "message": "Image contrast may be low. Please check that the required view is visible.",
+          "reason": null
+        },
+        {
+          "issue": "detail",
+          "method": "fusion",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "texture",
+          "method": "adaptive",
+          "status": "CANDIDATE",
+          "event_count": 1,
+          "message": "Some images have little texture. Please check that the required view is visible.",
+          "reason": null
+        },
+        {
+          "issue": "low_change",
+          "method": "fusion",
+          "status": "CANDIDATE",
+          "event_count": 1,
+          "message": "Little image change was detected. Please check playback and sweep completeness.",
+          "reason": null
+        },
+        {
+          "issue": "rapid_change",
+          "method": "fusion",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "irregular_change",
+          "method": "fusion",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        }
+      ],
+      "automatic_repeat_sweep": false,
+      "clinical_pass_fail_enabled": false
+    },
+    "elapsed_two_runs_s": 0.48
+  },
+  {
+    "file": "duration_10s.mp4",
+    "sha256": "3bb019d284ad1dd847d1712b90eb955cd57fef9eae1788e74df2d3c8f9f29803",
+    "deterministic_reanalysis": true,
+    "expected": {
+      "baseline_status": "MEASURED",
+      "schema_version": "1.2",
+      "frames": 150,
+      "duration_s": 10.0,
+      "region": "full_frame_region_unavailable",
+      "cone_status": "UNAVAILABLE",
+      "objective_recording_flags": [],
+      "nurse_review_flags": [],
+      "recording_assessment_notices": [
+        {
+          "reason_code": "IMAGE_REGION_UNAVAILABLE",
+          "message": "Imaging region could not be verified. Check the saved video and contact technical support if needed.",
+          "action": "QC_UNAVAILABLE",
+          "check_completed": false,
+          "measured_value": null,
+          "interval": null,
+          "intervals": [],
+          "technical_evidence": {
+            "region_status": "UNSUPPORTED",
+            "region_evidence": {
+              "status": "UNSUPPORTED",
+              "reason": "No reviewed region or supported pilot layout; full-frame measurements retained"
+            }
+          },
+          "repeat_recommended": false,
+          "limitations": [
+            "Noninterruptive availability notice, not a failed recording.",
+            "Full-frame checks remain available; unreviewed geometry cannot justify appearance alerts."
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "issue": "contrast",
+          "label": "Experimental QC",
+          "message": "Image contrast may be low. Please check that the required view is visible.",
+          "intervals": [
+            {
+              "start_frame": 0,
+              "end_frame_inclusive": 7,
+              "start_s": 0.0,
+              "end_s_exclusive": 0.5333333333333333,
+              "duration_s": 0.5333333333333333
+            }
+          ],
+          "time_label": "00:00.0 \u2013 00:00.5",
+          "event_count": 1,
+          "finding_indices": [
+            0
+          ],
+          "display_role": "NONINTERRUPTIVE_RESEARCH_PREVIEW",
+          "suggested_check": "Image contrast may be low. Please check that the required view is visible.",
+          "repeat_recommended": false,
+          "automatic_repeat": false,
+          "authorized_clinical_warning": false,
+          "measurement_region": "full_frame_region_unavailable",
+          "region_reliability": "INSUFFICIENT_EVIDENCE"
+        }
+      ],
+      "findings": [
+        {
+          "reason_code": "EXPERIMENTAL_CONTRAST_REVIEW",
+          "message": "Image contrast may be low. Please check that the required view is visible.",
+          "interval": {
+            "start_frame": 0,
+            "end_frame_inclusive": 7,
+            "start_s": 0.0,
+            "end_s_exclusive": 0.5333333333333333,
+            "duration_s": 0.5333333333333333
+          },
+          "measurement_region": "full_frame_region_unavailable",
+          "authorized_clinical_warning": false,
+          "repeat_recommended": false
+        }
+      ],
+      "assessments": [
+        {
+          "issue": "darkness",
+          "method": "baseline",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "brightness",
+          "method": "baseline",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "contrast",
+          "method": "fusion",
+          "status": "CANDIDATE",
+          "event_count": 1,
+          "message": "Image contrast may be low. Please check that the required view is visible.",
+          "reason": null
+        },
+        {
+          "issue": "detail",
+          "method": "fusion",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "texture",
+          "method": "adaptive",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "low_change",
+          "method": "fusion",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "rapid_change",
+          "method": "fusion",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "irregular_change",
+          "method": "fusion",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        }
+      ],
+      "automatic_repeat_sweep": false,
+      "clinical_pass_fail_enabled": false
+    },
+    "elapsed_two_runs_s": 0.399
+  },
+  {
+    "file": "duration_12s.mp4",
+    "sha256": "0b32a7b5373cbce52c4900292995f75088230c12065455b3d800464caa523467",
+    "deterministic_reanalysis": true,
+    "expected": {
+      "baseline_status": "MEASURED",
+      "schema_version": "1.2",
+      "frames": 180,
+      "duration_s": 12.0,
+      "region": "full_frame_region_unavailable",
+      "cone_status": "UNAVAILABLE",
+      "objective_recording_flags": [],
+      "nurse_review_flags": [],
+      "recording_assessment_notices": [
+        {
+          "reason_code": "IMAGE_REGION_UNAVAILABLE",
+          "message": "Imaging region could not be verified. Check the saved video and contact technical support if needed.",
+          "action": "QC_UNAVAILABLE",
+          "check_completed": false,
+          "measured_value": null,
+          "interval": null,
+          "intervals": [],
+          "technical_evidence": {
+            "region_status": "UNSUPPORTED",
+            "region_evidence": {
+              "status": "UNSUPPORTED",
+              "reason": "No reviewed region or supported pilot layout; full-frame measurements retained"
+            }
+          },
+          "repeat_recommended": false,
+          "limitations": [
+            "Noninterruptive availability notice, not a failed recording.",
+            "Full-frame checks remain available; unreviewed geometry cannot justify appearance alerts."
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "issue": "contrast",
+          "label": "Experimental QC",
+          "message": "Image contrast may be low. Please check that the required view is visible.",
+          "intervals": [
+            {
+              "start_frame": 0,
+              "end_frame_inclusive": 7,
+              "start_s": 0.0,
+              "end_s_exclusive": 0.5333333333333333,
+              "duration_s": 0.5333333333333333
+            }
+          ],
+          "time_label": "00:00.0 \u2013 00:00.5",
+          "event_count": 1,
+          "finding_indices": [
+            0
+          ],
+          "display_role": "NONINTERRUPTIVE_RESEARCH_PREVIEW",
+          "suggested_check": "Image contrast may be low. Please check that the required view is visible.",
+          "repeat_recommended": false,
+          "automatic_repeat": false,
+          "authorized_clinical_warning": false,
+          "measurement_region": "full_frame_region_unavailable",
+          "region_reliability": "INSUFFICIENT_EVIDENCE"
+        }
+      ],
+      "findings": [
+        {
+          "reason_code": "EXPERIMENTAL_CONTRAST_REVIEW",
+          "message": "Image contrast may be low. Please check that the required view is visible.",
+          "interval": {
+            "start_frame": 0,
+            "end_frame_inclusive": 7,
+            "start_s": 0.0,
+            "end_s_exclusive": 0.5333333333333333,
+            "duration_s": 0.5333333333333333
+          },
+          "measurement_region": "full_frame_region_unavailable",
+          "authorized_clinical_warning": false,
+          "repeat_recommended": false
+        }
+      ],
+      "assessments": [
+        {
+          "issue": "darkness",
+          "method": "baseline",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "brightness",
+          "method": "baseline",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "contrast",
+          "method": "fusion",
+          "status": "CANDIDATE",
+          "event_count": 1,
+          "message": "Image contrast may be low. Please check that the required view is visible.",
+          "reason": null
+        },
+        {
+          "issue": "detail",
+          "method": "fusion",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "texture",
+          "method": "adaptive",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "low_change",
+          "method": "fusion",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "rapid_change",
+          "method": "fusion",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "irregular_change",
+          "method": "fusion",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        }
+      ],
+      "automatic_repeat_sweep": false,
+      "clinical_pass_fail_enabled": false
+    },
+    "elapsed_two_runs_s": 0.471
+  },
+  {
+    "file": "duration_5s.mp4",
+    "sha256": "b95a8b91358ec1e30ea451557c8b8827ea09d99d5060a62500b3e5f141fc98a2",
+    "deterministic_reanalysis": true,
+    "expected": {
+      "baseline_status": "MEASURED",
+      "schema_version": "1.2",
+      "frames": 75,
+      "duration_s": 5.0,
+      "region": "full_frame_region_unavailable",
+      "cone_status": "UNAVAILABLE",
+      "objective_recording_flags": [],
+      "nurse_review_flags": [],
+      "recording_assessment_notices": [
+        {
+          "reason_code": "IMAGE_REGION_UNAVAILABLE",
+          "message": "Imaging region could not be verified. Check the saved video and contact technical support if needed.",
+          "action": "QC_UNAVAILABLE",
+          "check_completed": false,
+          "measured_value": null,
+          "interval": null,
+          "intervals": [],
+          "technical_evidence": {
+            "region_status": "UNSUPPORTED",
+            "region_evidence": {
+              "status": "UNSUPPORTED",
+              "reason": "No reviewed region or supported pilot layout; full-frame measurements retained"
+            }
+          },
+          "repeat_recommended": false,
+          "limitations": [
+            "Noninterruptive availability notice, not a failed recording.",
+            "Full-frame checks remain available; unreviewed geometry cannot justify appearance alerts."
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "issue": "contrast",
+          "label": "Experimental QC",
+          "message": "Image contrast may be low. Please check that the required view is visible.",
+          "intervals": [
+            {
+              "start_frame": 0,
+              "end_frame_inclusive": 7,
+              "start_s": 0.0,
+              "end_s_exclusive": 0.5333333333333333,
+              "duration_s": 0.5333333333333333
+            }
+          ],
+          "time_label": "00:00.0 \u2013 00:00.5",
+          "event_count": 1,
+          "finding_indices": [
+            0
+          ],
+          "display_role": "NONINTERRUPTIVE_RESEARCH_PREVIEW",
+          "suggested_check": "Image contrast may be low. Please check that the required view is visible.",
+          "repeat_recommended": false,
+          "automatic_repeat": false,
+          "authorized_clinical_warning": false,
+          "measurement_region": "full_frame_region_unavailable",
+          "region_reliability": "INSUFFICIENT_EVIDENCE"
+        }
+      ],
+      "findings": [
+        {
+          "reason_code": "EXPERIMENTAL_CONTRAST_REVIEW",
+          "message": "Image contrast may be low. Please check that the required view is visible.",
+          "interval": {
+            "start_frame": 0,
+            "end_frame_inclusive": 7,
+            "start_s": 0.0,
+            "end_s_exclusive": 0.5333333333333333,
+            "duration_s": 0.5333333333333333
+          },
+          "measurement_region": "full_frame_region_unavailable",
+          "authorized_clinical_warning": false,
+          "repeat_recommended": false
+        }
+      ],
+      "assessments": [
+        {
+          "issue": "darkness",
+          "method": "baseline",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "brightness",
+          "method": "baseline",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "contrast",
+          "method": "fusion",
+          "status": "CANDIDATE",
+          "event_count": 1,
+          "message": "Image contrast may be low. Please check that the required view is visible.",
+          "reason": null
+        },
+        {
+          "issue": "detail",
+          "method": "fusion",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "texture",
+          "method": "adaptive",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "low_change",
+          "method": "fusion",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "rapid_change",
+          "method": "fusion",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "irregular_change",
+          "method": "fusion",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        }
+      ],
+      "automatic_repeat_sweep": false,
+      "clinical_pass_fail_enabled": false
+    },
+    "elapsed_two_runs_s": 0.274
+  },
+  {
+    "file": "duration_7s.mp4",
+    "sha256": "078416ceeaf035c097a6ab7dc763eb725e7770c7d7a0a0519aa8f14f43773c44",
+    "deterministic_reanalysis": true,
+    "expected": {
+      "baseline_status": "MEASURED",
+      "schema_version": "1.2",
+      "frames": 105,
+      "duration_s": 7.0,
+      "region": "full_frame_region_unavailable",
+      "cone_status": "UNAVAILABLE",
+      "objective_recording_flags": [],
+      "nurse_review_flags": [],
+      "recording_assessment_notices": [
+        {
+          "reason_code": "IMAGE_REGION_UNAVAILABLE",
+          "message": "Imaging region could not be verified. Check the saved video and contact technical support if needed.",
+          "action": "QC_UNAVAILABLE",
+          "check_completed": false,
+          "measured_value": null,
+          "interval": null,
+          "intervals": [],
+          "technical_evidence": {
+            "region_status": "UNSUPPORTED",
+            "region_evidence": {
+              "status": "UNSUPPORTED",
+              "reason": "No reviewed region or supported pilot layout; full-frame measurements retained"
+            }
+          },
+          "repeat_recommended": false,
+          "limitations": [
+            "Noninterruptive availability notice, not a failed recording.",
+            "Full-frame checks remain available; unreviewed geometry cannot justify appearance alerts."
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "issue": "contrast",
+          "label": "Experimental QC",
+          "message": "Image contrast may be low. Please check that the required view is visible.",
+          "intervals": [
+            {
+              "start_frame": 0,
+              "end_frame_inclusive": 6,
+              "start_s": 0.0,
+              "end_s_exclusive": 0.4666666666666667,
+              "duration_s": 0.4666666666666667
+            }
+          ],
+          "time_label": "00:00.0 \u2013 00:00.5",
+          "event_count": 1,
+          "finding_indices": [
+            0
+          ],
+          "display_role": "NONINTERRUPTIVE_RESEARCH_PREVIEW",
+          "suggested_check": "Image contrast may be low. Please check that the required view is visible.",
+          "repeat_recommended": false,
+          "automatic_repeat": false,
+          "authorized_clinical_warning": false,
+          "measurement_region": "full_frame_region_unavailable",
+          "region_reliability": "INSUFFICIENT_EVIDENCE"
+        }
+      ],
+      "findings": [
+        {
+          "reason_code": "EXPERIMENTAL_CONTRAST_REVIEW",
+          "message": "Image contrast may be low. Please check that the required view is visible.",
+          "interval": {
+            "start_frame": 0,
+            "end_frame_inclusive": 6,
+            "start_s": 0.0,
+            "end_s_exclusive": 0.4666666666666667,
+            "duration_s": 0.4666666666666667
+          },
+          "measurement_region": "full_frame_region_unavailable",
+          "authorized_clinical_warning": false,
+          "repeat_recommended": false
+        }
+      ],
+      "assessments": [
+        {
+          "issue": "darkness",
+          "method": "baseline",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "brightness",
+          "method": "baseline",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "contrast",
+          "method": "fusion",
+          "status": "CANDIDATE",
+          "event_count": 1,
+          "message": "Image contrast may be low. Please check that the required view is visible.",
+          "reason": null
+        },
+        {
+          "issue": "detail",
+          "method": "fusion",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "texture",
+          "method": "adaptive",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "low_change",
+          "method": "fusion",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "rapid_change",
+          "method": "fusion",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "irregular_change",
+          "method": "fusion",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        }
+      ],
+      "automatic_repeat_sweep": false,
+      "clinical_pass_fail_enabled": false
+    },
+    "elapsed_two_runs_s": 0.313
+  },
+  {
+    "file": "duration_9s.mp4",
+    "sha256": "a05518ba04fecb70afd83a87b01d53740e5a82b5e61f4a3642a3336047ab63a7",
+    "deterministic_reanalysis": true,
+    "expected": {
+      "baseline_status": "MEASURED",
+      "schema_version": "1.2",
+      "frames": 135,
+      "duration_s": 9.0,
+      "region": "full_frame_region_unavailable",
+      "cone_status": "UNAVAILABLE",
+      "objective_recording_flags": [],
+      "nurse_review_flags": [],
+      "recording_assessment_notices": [
+        {
+          "reason_code": "IMAGE_REGION_UNAVAILABLE",
+          "message": "Imaging region could not be verified. Check the saved video and contact technical support if needed.",
+          "action": "QC_UNAVAILABLE",
+          "check_completed": false,
+          "measured_value": null,
+          "interval": null,
+          "intervals": [],
+          "technical_evidence": {
+            "region_status": "UNSUPPORTED",
+            "region_evidence": {
+              "status": "UNSUPPORTED",
+              "reason": "No reviewed region or supported pilot layout; full-frame measurements retained"
+            }
+          },
+          "repeat_recommended": false,
+          "limitations": [
+            "Noninterruptive availability notice, not a failed recording.",
+            "Full-frame checks remain available; unreviewed geometry cannot justify appearance alerts."
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "issue": "contrast",
+          "label": "Experimental QC",
+          "message": "Image contrast may be low. Please check that the required view is visible.",
+          "intervals": [
+            {
+              "start_frame": 0,
+              "end_frame_inclusive": 6,
+              "start_s": 0.0,
+              "end_s_exclusive": 0.4666666666666667,
+              "duration_s": 0.4666666666666667
+            }
+          ],
+          "time_label": "00:00.0 \u2013 00:00.5",
+          "event_count": 1,
+          "finding_indices": [
+            0
+          ],
+          "display_role": "NONINTERRUPTIVE_RESEARCH_PREVIEW",
+          "suggested_check": "Image contrast may be low. Please check that the required view is visible.",
+          "repeat_recommended": false,
+          "automatic_repeat": false,
+          "authorized_clinical_warning": false,
+          "measurement_region": "full_frame_region_unavailable",
+          "region_reliability": "INSUFFICIENT_EVIDENCE"
+        }
+      ],
+      "findings": [
+        {
+          "reason_code": "EXPERIMENTAL_CONTRAST_REVIEW",
+          "message": "Image contrast may be low. Please check that the required view is visible.",
+          "interval": {
+            "start_frame": 0,
+            "end_frame_inclusive": 6,
+            "start_s": 0.0,
+            "end_s_exclusive": 0.4666666666666667,
+            "duration_s": 0.4666666666666667
+          },
+          "measurement_region": "full_frame_region_unavailable",
+          "authorized_clinical_warning": false,
+          "repeat_recommended": false
+        }
+      ],
+      "assessments": [
+        {
+          "issue": "darkness",
+          "method": "baseline",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "brightness",
+          "method": "baseline",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "contrast",
+          "method": "fusion",
+          "status": "CANDIDATE",
+          "event_count": 1,
+          "message": "Image contrast may be low. Please check that the required view is visible.",
+          "reason": null
+        },
+        {
+          "issue": "detail",
+          "method": "fusion",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "texture",
+          "method": "adaptive",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "low_change",
+          "method": "fusion",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "rapid_change",
+          "method": "fusion",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "irregular_change",
+          "method": "fusion",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        }
+      ],
+      "automatic_repeat_sweep": false,
+      "clinical_pass_fail_enabled": false
+    },
+    "elapsed_two_runs_s": 0.386
+  },
+  {
+    "file": "exact_repeat.mp4",
+    "sha256": "d745d562bad719ee837e19c9f9b11fe1b0229bf783a094f3c9d726e4a0309913",
+    "deterministic_reanalysis": true,
+    "expected": {
+      "baseline_status": "MEASURED",
+      "schema_version": "1.2",
+      "frames": 180,
+      "duration_s": 12.0,
+      "region": "full_frame_region_unavailable",
+      "cone_status": "UNAVAILABLE",
+      "objective_recording_flags": [
+        {
+          "reason_code": "REPEATED_IMAGES_DETECTED",
+          "message": "Repeated images were detected. Please check playback.",
+          "action": "REVIEW_RECORDING",
+          "check_completed": true,
+          "measured_value": 179,
+          "interval": {
+            "start_frame": 0,
+            "end_frame_inclusive": 179,
+            "start_s": 0.0,
+            "end_s_exclusive": 12.0,
+            "duration_s": 12.0
+          },
+          "intervals": [
+            {
+              "start_frame": 0,
+              "end_frame_inclusive": 179,
+              "start_s": 0.0,
+              "end_s_exclusive": 12.0,
+              "duration_s": 12.0
+            }
+          ],
+          "technical_evidence": {
+            "definition": "Exact equality of consecutive full native decoded frames or caller-declared grayscale arrays.",
+            "source_events": [
+              {
+                "type": "exact_duplicate_sequence",
+                "start_frame": 0,
+                "end_frame_inclusive": 179,
+                "start_s": 0.0,
+                "end_s_exclusive": 12.0,
+                "duration_s": 12.0,
+                "validation_status": "OBJECTIVE_PIXEL_OBSERVATION",
+                "method": "All decoded OpenCV BGR channels; full frame, before grayscale conversion"
+              }
+            ],
+            "blank_overlap_suppressed": false,
+            "units": "duplicate pairs outside blank intervals"
+          },
+          "repeat_recommended": false,
+          "limitations": [
+            "Does not distinguish acquisition freezing from encoding/export repetition.",
+            "Low motion alone never triggers this flag; changing overlays can hide a frozen imaging field."
+          ]
+        }
+      ],
+      "nurse_review_flags": [],
+      "recording_assessment_notices": [
+        {
+          "reason_code": "IMAGE_REGION_UNAVAILABLE",
+          "message": "Imaging region could not be verified. Check the saved video and contact technical support if needed.",
+          "action": "QC_UNAVAILABLE",
+          "check_completed": false,
+          "measured_value": null,
+          "interval": null,
+          "intervals": [],
+          "technical_evidence": {
+            "region_status": "UNSUPPORTED",
+            "region_evidence": {
+              "status": "UNSUPPORTED",
+              "reason": "No reviewed region or supported pilot layout; full-frame measurements retained"
+            }
+          },
+          "repeat_recommended": false,
+          "limitations": [
+            "Noninterruptive availability notice, not a failed recording.",
+            "Full-frame checks remain available; unreviewed geometry cannot justify appearance alerts."
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "issue": "low_change",
+          "label": "Experimental QC",
+          "message": "Repeated images are also reported by the recording checks; review playback once.",
+          "intervals": [
+            {
+              "start_frame": 0,
+              "end_frame_inclusive": 179,
+              "start_s": 0.0,
+              "end_s_exclusive": 12.0,
+              "duration_s": 12.0
+            }
+          ],
+          "time_label": "00:00.0 \u2013 00:12.0",
+          "event_count": 1,
+          "finding_indices": [
+            0
+          ],
+          "display_role": "NONINTERRUPTIVE_RESEARCH_PREVIEW",
+          "suggested_check": "Repeated images are also reported by the recording checks; review playback once.",
+          "repeat_recommended": false,
+          "automatic_repeat": false,
+          "authorized_clinical_warning": false,
+          "measurement_region": "full_frame_region_unavailable",
+          "region_reliability": "INSUFFICIENT_EVIDENCE"
+        }
+      ],
+      "findings": [
+        {
+          "reason_code": "EXPERIMENTAL_LOW_CHANGE_REVIEW",
+          "message": "Little image change was detected. Please check playback and sweep completeness.",
+          "interval": {
+            "start_frame": 0,
+            "end_frame_inclusive": 179,
+            "start_s": 0.0,
+            "end_s_exclusive": 12.0,
+            "duration_s": 12.0,
+            "supporting_intervals": [
+              {
+                "start_frame": 0,
+                "end_frame_inclusive": 179,
+                "start_s": 0.0,
+                "end_s_exclusive": 12.0,
+                "duration_s": 12.0,
+                "evidence_type": "OBSERVED_EXACT_PIXEL_REPEAT",
+                "interpretation": "Exact decoded repetition; freeze cause and clinical significance unknown"
+              }
+            ],
+            "evidence_type": "OBSERVED_EXACT_PIXEL_REPEAT",
+            "pair_evidence": [
+              {
+                "end_frame": 2,
+                "end_s": 0.13333333333333333,
+                "start_s": 0.0,
+                "achieved_lag_s": 0.13333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 3,
+                "end_s": 0.2,
+                "start_s": 0.06666666666666667,
+                "achieved_lag_s": 0.13333333333333336,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 4,
+                "end_s": 0.26666666666666666,
+                "start_s": 0.13333333333333333,
+                "achieved_lag_s": 0.13333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 5,
+                "end_s": 0.3333333333333333,
+                "start_s": 0.2,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 6,
+                "end_s": 0.4,
+                "start_s": 0.26666666666666666,
+                "achieved_lag_s": 0.13333333333333336,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 7,
+                "end_s": 0.4666666666666667,
+                "start_s": 0.3333333333333333,
+                "achieved_lag_s": 0.13333333333333336,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 8,
+                "end_s": 0.5333333333333333,
+                "start_s": 0.4,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 9,
+                "end_s": 0.6,
+                "start_s": 0.4666666666666667,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 10,
+                "end_s": 0.6666666666666666,
+                "start_s": 0.5333333333333333,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 11,
+                "end_s": 0.7333333333333333,
+                "start_s": 0.6,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 12,
+                "end_s": 0.8,
+                "start_s": 0.6666666666666666,
+                "achieved_lag_s": 0.13333333333333341,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 13,
+                "end_s": 0.8666666666666667,
+                "start_s": 0.7333333333333333,
+                "achieved_lag_s": 0.13333333333333341,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 14,
+                "end_s": 0.9333333333333333,
+                "start_s": 0.8,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 15,
+                "end_s": 1.0,
+                "start_s": 0.8666666666666667,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 16,
+                "end_s": 1.0666666666666667,
+                "start_s": 0.9333333333333333,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 17,
+                "end_s": 1.1333333333333333,
+                "start_s": 1.0,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 18,
+                "end_s": 1.2,
+                "start_s": 1.0666666666666667,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 19,
+                "end_s": 1.2666666666666666,
+                "start_s": 1.1333333333333333,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 20,
+                "end_s": 1.3333333333333333,
+                "start_s": 1.2,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 21,
+                "end_s": 1.4,
+                "start_s": 1.2666666666666666,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 22,
+                "end_s": 1.4666666666666666,
+                "start_s": 1.3333333333333333,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 23,
+                "end_s": 1.5333333333333332,
+                "start_s": 1.4,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 24,
+                "end_s": 1.6,
+                "start_s": 1.4666666666666666,
+                "achieved_lag_s": 0.13333333333333353,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 25,
+                "end_s": 1.6666666666666667,
+                "start_s": 1.5333333333333332,
+                "achieved_lag_s": 0.13333333333333353,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 26,
+                "end_s": 1.7333333333333334,
+                "start_s": 1.6,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 27,
+                "end_s": 1.8,
+                "start_s": 1.6666666666666667,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 28,
+                "end_s": 1.8666666666666667,
+                "start_s": 1.7333333333333334,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 29,
+                "end_s": 1.9333333333333333,
+                "start_s": 1.8,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 30,
+                "end_s": 2.0,
+                "start_s": 1.8666666666666667,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 31,
+                "end_s": 2.0666666666666664,
+                "start_s": 1.9333333333333333,
+                "achieved_lag_s": 0.13333333333333308,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 32,
+                "end_s": 2.1333333333333333,
+                "start_s": 2.0,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 33,
+                "end_s": 2.2,
+                "start_s": 2.0666666666666664,
+                "achieved_lag_s": 0.13333333333333375,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 34,
+                "end_s": 2.2666666666666666,
+                "start_s": 2.1333333333333333,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 35,
+                "end_s": 2.3333333333333335,
+                "start_s": 2.2,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 36,
+                "end_s": 2.4,
+                "start_s": 2.2666666666666666,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 37,
+                "end_s": 2.466666666666667,
+                "start_s": 2.3333333333333335,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 38,
+                "end_s": 2.533333333333333,
+                "start_s": 2.4,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 39,
+                "end_s": 2.6,
+                "start_s": 2.466666666666667,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 40,
+                "end_s": 2.6666666666666665,
+                "start_s": 2.533333333333333,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 41,
+                "end_s": 2.7333333333333334,
+                "start_s": 2.6,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 42,
+                "end_s": 2.8,
+                "start_s": 2.6666666666666665,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 43,
+                "end_s": 2.8666666666666667,
+                "start_s": 2.7333333333333334,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 44,
+                "end_s": 2.933333333333333,
+                "start_s": 2.8,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 45,
+                "end_s": 3.0,
+                "start_s": 2.8666666666666667,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 46,
+                "end_s": 3.0666666666666664,
+                "start_s": 2.933333333333333,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 47,
+                "end_s": 3.1333333333333333,
+                "start_s": 3.0,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 48,
+                "end_s": 3.2,
+                "start_s": 3.0666666666666664,
+                "achieved_lag_s": 0.13333333333333375,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 49,
+                "end_s": 3.2666666666666666,
+                "start_s": 3.1333333333333333,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 50,
+                "end_s": 3.3333333333333335,
+                "start_s": 3.2,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 51,
+                "end_s": 3.4,
+                "start_s": 3.2666666666666666,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 52,
+                "end_s": 3.466666666666667,
+                "start_s": 3.3333333333333335,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 53,
+                "end_s": 3.533333333333333,
+                "start_s": 3.4,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 54,
+                "end_s": 3.6,
+                "start_s": 3.466666666666667,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 55,
+                "end_s": 3.6666666666666665,
+                "start_s": 3.533333333333333,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 56,
+                "end_s": 3.7333333333333334,
+                "start_s": 3.6,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 57,
+                "end_s": 3.8,
+                "start_s": 3.6666666666666665,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 58,
+                "end_s": 3.8666666666666667,
+                "start_s": 3.7333333333333334,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 59,
+                "end_s": 3.933333333333333,
+                "start_s": 3.8,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 60,
+                "end_s": 4.0,
+                "start_s": 3.8666666666666667,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 61,
+                "end_s": 4.066666666666666,
+                "start_s": 3.933333333333333,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 62,
+                "end_s": 4.133333333333333,
+                "start_s": 4.0,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 63,
+                "end_s": 4.2,
+                "start_s": 4.066666666666666,
+                "achieved_lag_s": 0.13333333333333375,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 64,
+                "end_s": 4.266666666666667,
+                "start_s": 4.133333333333333,
+                "achieved_lag_s": 0.13333333333333375,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 65,
+                "end_s": 4.333333333333333,
+                "start_s": 4.2,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 66,
+                "end_s": 4.4,
+                "start_s": 4.266666666666667,
+                "achieved_lag_s": 0.13333333333333375,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 67,
+                "end_s": 4.466666666666667,
+                "start_s": 4.333333333333333,
+                "achieved_lag_s": 0.13333333333333375,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 68,
+                "end_s": 4.533333333333333,
+                "start_s": 4.4,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 69,
+                "end_s": 4.6,
+                "start_s": 4.466666666666667,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 70,
+                "end_s": 4.666666666666667,
+                "start_s": 4.533333333333333,
+                "achieved_lag_s": 0.13333333333333375,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 71,
+                "end_s": 4.733333333333333,
+                "start_s": 4.6,
+                "achieved_lag_s": 0.13333333333333375,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 72,
+                "end_s": 4.8,
+                "start_s": 4.666666666666667,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 73,
+                "end_s": 4.866666666666666,
+                "start_s": 4.733333333333333,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 74,
+                "end_s": 4.933333333333334,
+                "start_s": 4.8,
+                "achieved_lag_s": 0.13333333333333375,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 75,
+                "end_s": 5.0,
+                "start_s": 4.866666666666666,
+                "achieved_lag_s": 0.13333333333333375,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 76,
+                "end_s": 5.066666666666666,
+                "start_s": 4.933333333333334,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 77,
+                "end_s": 5.133333333333333,
+                "start_s": 5.0,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 78,
+                "end_s": 5.2,
+                "start_s": 5.066666666666666,
+                "achieved_lag_s": 0.13333333333333375,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 79,
+                "end_s": 5.266666666666667,
+                "start_s": 5.133333333333333,
+                "achieved_lag_s": 0.13333333333333375,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 80,
+                "end_s": 5.333333333333333,
+                "start_s": 5.2,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 81,
+                "end_s": 5.4,
+                "start_s": 5.266666666666667,
+                "achieved_lag_s": 0.13333333333333375,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 82,
+                "end_s": 5.466666666666667,
+                "start_s": 5.333333333333333,
+                "achieved_lag_s": 0.13333333333333375,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 83,
+                "end_s": 5.533333333333333,
+                "start_s": 5.4,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 84,
+                "end_s": 5.6,
+                "start_s": 5.466666666666667,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 85,
+                "end_s": 5.666666666666667,
+                "start_s": 5.533333333333333,
+                "achieved_lag_s": 0.13333333333333375,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 86,
+                "end_s": 5.733333333333333,
+                "start_s": 5.6,
+                "achieved_lag_s": 0.13333333333333375,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 87,
+                "end_s": 5.8,
+                "start_s": 5.666666666666667,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 88,
+                "end_s": 5.866666666666666,
+                "start_s": 5.733333333333333,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 89,
+                "end_s": 5.933333333333334,
+                "start_s": 5.8,
+                "achieved_lag_s": 0.13333333333333375,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 90,
+                "end_s": 6.0,
+                "start_s": 5.866666666666666,
+                "achieved_lag_s": 0.13333333333333375,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 91,
+                "end_s": 6.066666666666666,
+                "start_s": 5.933333333333334,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 92,
+                "end_s": 6.133333333333333,
+                "start_s": 6.0,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 93,
+                "end_s": 6.2,
+                "start_s": 6.066666666666666,
+                "achieved_lag_s": 0.13333333333333375,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 94,
+                "end_s": 6.266666666666667,
+                "start_s": 6.133333333333333,
+                "achieved_lag_s": 0.13333333333333375,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 95,
+                "end_s": 6.333333333333333,
+                "start_s": 6.2,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 96,
+                "end_s": 6.4,
+                "start_s": 6.266666666666667,
+                "achieved_lag_s": 0.13333333333333375,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 97,
+                "end_s": 6.466666666666667,
+                "start_s": 6.333333333333333,
+                "achieved_lag_s": 0.13333333333333375,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 98,
+                "end_s": 6.533333333333333,
+                "start_s": 6.4,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 99,
+                "end_s": 6.6,
+                "start_s": 6.466666666666667,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 100,
+                "end_s": 6.666666666666667,
+                "start_s": 6.533333333333333,
+                "achieved_lag_s": 0.13333333333333375,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 101,
+                "end_s": 6.733333333333333,
+                "start_s": 6.6,
+                "achieved_lag_s": 0.13333333333333375,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 102,
+                "end_s": 6.8,
+                "start_s": 6.666666666666667,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 103,
+                "end_s": 6.866666666666666,
+                "start_s": 6.733333333333333,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 104,
+                "end_s": 6.933333333333334,
+                "start_s": 6.8,
+                "achieved_lag_s": 0.13333333333333375,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 105,
+                "end_s": 7.0,
+                "start_s": 6.866666666666666,
+                "achieved_lag_s": 0.13333333333333375,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 106,
+                "end_s": 7.066666666666666,
+                "start_s": 6.933333333333334,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 107,
+                "end_s": 7.133333333333333,
+                "start_s": 7.0,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 108,
+                "end_s": 7.2,
+                "start_s": 7.066666666666666,
+                "achieved_lag_s": 0.13333333333333375,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 109,
+                "end_s": 7.266666666666667,
+                "start_s": 7.133333333333333,
+                "achieved_lag_s": 0.13333333333333375,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 110,
+                "end_s": 7.333333333333333,
+                "start_s": 7.2,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 111,
+                "end_s": 7.3999999999999995,
+                "start_s": 7.266666666666667,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 112,
+                "end_s": 7.466666666666667,
+                "start_s": 7.333333333333333,
+                "achieved_lag_s": 0.13333333333333375,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 113,
+                "end_s": 7.533333333333333,
+                "start_s": 7.3999999999999995,
+                "achieved_lag_s": 0.13333333333333375,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 114,
+                "end_s": 7.6,
+                "start_s": 7.466666666666667,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 115,
+                "end_s": 7.666666666666667,
+                "start_s": 7.533333333333333,
+                "achieved_lag_s": 0.13333333333333375,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 116,
+                "end_s": 7.733333333333333,
+                "start_s": 7.6,
+                "achieved_lag_s": 0.13333333333333375,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 117,
+                "end_s": 7.8,
+                "start_s": 7.666666666666667,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 118,
+                "end_s": 7.866666666666666,
+                "start_s": 7.733333333333333,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 119,
+                "end_s": 7.933333333333334,
+                "start_s": 7.8,
+                "achieved_lag_s": 0.13333333333333375,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 120,
+                "end_s": 8.0,
+                "start_s": 7.866666666666666,
+                "achieved_lag_s": 0.13333333333333375,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 121,
+                "end_s": 8.066666666666666,
+                "start_s": 7.933333333333334,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 122,
+                "end_s": 8.133333333333333,
+                "start_s": 8.0,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 123,
+                "end_s": 8.2,
+                "start_s": 8.066666666666666,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 124,
+                "end_s": 8.266666666666666,
+                "start_s": 8.133333333333333,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 125,
+                "end_s": 8.333333333333334,
+                "start_s": 8.2,
+                "achieved_lag_s": 0.13333333333333464,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 126,
+                "end_s": 8.4,
+                "start_s": 8.266666666666666,
+                "achieved_lag_s": 0.13333333333333464,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 127,
+                "end_s": 8.466666666666667,
+                "start_s": 8.333333333333334,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 128,
+                "end_s": 8.533333333333333,
+                "start_s": 8.4,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 129,
+                "end_s": 8.6,
+                "start_s": 8.466666666666667,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 130,
+                "end_s": 8.666666666666666,
+                "start_s": 8.533333333333333,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 131,
+                "end_s": 8.733333333333333,
+                "start_s": 8.6,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 132,
+                "end_s": 8.8,
+                "start_s": 8.666666666666666,
+                "achieved_lag_s": 0.13333333333333464,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 133,
+                "end_s": 8.866666666666667,
+                "start_s": 8.733333333333333,
+                "achieved_lag_s": 0.13333333333333464,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 134,
+                "end_s": 8.933333333333334,
+                "start_s": 8.8,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 135,
+                "end_s": 9.0,
+                "start_s": 8.866666666666667,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 136,
+                "end_s": 9.066666666666666,
+                "start_s": 8.933333333333334,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 137,
+                "end_s": 9.133333333333333,
+                "start_s": 9.0,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 138,
+                "end_s": 9.2,
+                "start_s": 9.066666666666666,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 139,
+                "end_s": 9.266666666666666,
+                "start_s": 9.133333333333333,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 140,
+                "end_s": 9.333333333333334,
+                "start_s": 9.2,
+                "achieved_lag_s": 0.13333333333333464,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 141,
+                "end_s": 9.4,
+                "start_s": 9.266666666666666,
+                "achieved_lag_s": 0.13333333333333464,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 142,
+                "end_s": 9.466666666666667,
+                "start_s": 9.333333333333334,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 143,
+                "end_s": 9.533333333333333,
+                "start_s": 9.4,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 144,
+                "end_s": 9.6,
+                "start_s": 9.466666666666667,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 145,
+                "end_s": 9.666666666666666,
+                "start_s": 9.533333333333333,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 146,
+                "end_s": 9.733333333333333,
+                "start_s": 9.6,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 147,
+                "end_s": 9.8,
+                "start_s": 9.666666666666666,
+                "achieved_lag_s": 0.13333333333333464,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 148,
+                "end_s": 9.866666666666667,
+                "start_s": 9.733333333333333,
+                "achieved_lag_s": 0.13333333333333464,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 149,
+                "end_s": 9.933333333333334,
+                "start_s": 9.8,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 150,
+                "end_s": 10.0,
+                "start_s": 9.866666666666667,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 151,
+                "end_s": 10.066666666666666,
+                "start_s": 9.933333333333334,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 152,
+                "end_s": 10.133333333333333,
+                "start_s": 10.0,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 153,
+                "end_s": 10.2,
+                "start_s": 10.066666666666666,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 154,
+                "end_s": 10.266666666666666,
+                "start_s": 10.133333333333333,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 155,
+                "end_s": 10.333333333333334,
+                "start_s": 10.2,
+                "achieved_lag_s": 0.13333333333333464,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 156,
+                "end_s": 10.4,
+                "start_s": 10.266666666666666,
+                "achieved_lag_s": 0.13333333333333464,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 157,
+                "end_s": 10.466666666666667,
+                "start_s": 10.333333333333334,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 158,
+                "end_s": 10.533333333333333,
+                "start_s": 10.4,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 159,
+                "end_s": 10.6,
+                "start_s": 10.466666666666667,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 160,
+                "end_s": 10.666666666666666,
+                "start_s": 10.533333333333333,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 161,
+                "end_s": 10.733333333333333,
+                "start_s": 10.6,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 162,
+                "end_s": 10.8,
+                "start_s": 10.666666666666666,
+                "achieved_lag_s": 0.13333333333333464,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 163,
+                "end_s": 10.866666666666667,
+                "start_s": 10.733333333333333,
+                "achieved_lag_s": 0.13333333333333464,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 164,
+                "end_s": 10.933333333333334,
+                "start_s": 10.8,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 165,
+                "end_s": 11.0,
+                "start_s": 10.866666666666667,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 166,
+                "end_s": 11.066666666666666,
+                "start_s": 10.933333333333334,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 167,
+                "end_s": 11.133333333333333,
+                "start_s": 11.0,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 168,
+                "end_s": 11.2,
+                "start_s": 11.066666666666666,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 169,
+                "end_s": 11.266666666666666,
+                "start_s": 11.133333333333333,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 170,
+                "end_s": 11.333333333333334,
+                "start_s": 11.2,
+                "achieved_lag_s": 0.13333333333333464,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 171,
+                "end_s": 11.4,
+                "start_s": 11.266666666666666,
+                "achieved_lag_s": 0.13333333333333464,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 172,
+                "end_s": 11.466666666666667,
+                "start_s": 11.333333333333334,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 173,
+                "end_s": 11.533333333333333,
+                "start_s": 11.4,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 174,
+                "end_s": 11.6,
+                "start_s": 11.466666666666667,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 175,
+                "end_s": 11.666666666666666,
+                "start_s": 11.533333333333333,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 176,
+                "end_s": 11.733333333333333,
+                "start_s": 11.6,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 177,
+                "end_s": 11.8,
+                "start_s": 11.666666666666666,
+                "achieved_lag_s": 0.13333333333333464,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 178,
+                "end_s": 11.866666666666667,
+                "start_s": 11.733333333333333,
+                "achieved_lag_s": 0.13333333333333464,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 179,
+                "end_s": 11.933333333333334,
+                "start_s": 11.8,
+                "achieved_lag_s": 0.13333333333333286,
+                "mae": 0.0
+              }
+            ]
+          },
+          "measurement_region": "full_frame_region_unavailable",
+          "authorized_clinical_warning": false,
+          "repeat_recommended": false
+        }
+      ],
+      "assessments": [
+        {
+          "issue": "darkness",
+          "method": "baseline",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "brightness",
+          "method": "baseline",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "contrast",
+          "method": "fusion",
+          "status": "UNAVAILABLE",
+          "event_count": 0,
+          "message": "Assessment unavailable.",
+          "reason": "No justified nonredundant fusion candidate; retain supporting measurement"
+        },
+        {
+          "issue": "detail",
+          "method": "fusion",
+          "status": "UNAVAILABLE",
+          "event_count": 0,
+          "message": "Assessment unavailable.",
+          "reason": "No justified nonredundant fusion candidate; retain supporting measurement"
+        },
+        {
+          "issue": "texture",
+          "method": "adaptive",
+          "status": "UNAVAILABLE",
+          "event_count": 0,
+          "message": "Assessment unavailable.",
+          "reason": "Zero reference MAD"
+        },
+        {
+          "issue": "low_change",
+          "method": "fusion",
+          "status": "CANDIDATE",
+          "event_count": 1,
+          "message": "Little image change was detected. Please check playback and sweep completeness.",
+          "reason": null
+        },
+        {
+          "issue": "rapid_change",
+          "method": "fusion",
+          "status": "UNAVAILABLE",
+          "event_count": 0,
+          "message": "Assessment unavailable.",
+          "reason": "No justified nonredundant fusion candidate; retain supporting measurement"
+        },
+        {
+          "issue": "irregular_change",
+          "method": "fusion",
+          "status": "UNAVAILABLE",
+          "event_count": 0,
+          "message": "Assessment unavailable.",
+          "reason": "No justified nonredundant fusion candidate; retain supporting measurement"
+        }
+      ],
+      "automatic_repeat_sweep": false,
+      "clinical_pass_fail_enabled": false
+    },
+    "elapsed_two_runs_s": 0.434
+  },
+  {
+    "file": "low_contrast.mp4",
+    "sha256": "578d63e622c17e416a4eb78b0b557bdad70164e6567c5def4a8e21e0f45c5724",
+    "deterministic_reanalysis": true,
+    "expected": {
+      "baseline_status": "MEASURED",
+      "schema_version": "1.2",
+      "frames": 180,
+      "duration_s": 12.0,
+      "region": "full_frame_region_unavailable",
+      "cone_status": "UNAVAILABLE",
+      "objective_recording_flags": [
+        {
+          "reason_code": "REPEATED_IMAGES_DETECTED",
+          "message": "Repeated images were detected. Please check playback.",
+          "action": "REVIEW_RECORDING",
+          "check_completed": true,
+          "measured_value": 17,
+          "interval": null,
+          "intervals": [
+            {
+              "start_frame": 32,
+              "end_frame_inclusive": 34,
+              "start_s": 2.1333333333333333,
+              "end_s_exclusive": 2.3333333333333335,
+              "duration_s": 0.20000000000000018
+            },
+            {
+              "start_frame": 35,
+              "end_frame_inclusive": 36,
+              "start_s": 2.3333333333333335,
+              "end_s_exclusive": 2.466666666666667,
+              "duration_s": 0.1333333333333333
+            },
+            {
+              "start_frame": 37,
+              "end_frame_inclusive": 43,
+              "start_s": 2.466666666666667,
+              "end_s_exclusive": 2.933333333333333,
+              "duration_s": 0.46666666666666634
+            },
+            {
+              "start_frame": 45,
+              "end_frame_inclusive": 48,
+              "start_s": 3.0,
+              "end_s_exclusive": 3.2666666666666666,
+              "duration_s": 0.2666666666666666
+            },
+            {
+              "start_frame": 49,
+              "end_frame_inclusive": 51,
+              "start_s": 3.2666666666666666,
+              "end_s_exclusive": 3.466666666666667,
+              "duration_s": 0.20000000000000018
+            },
+            {
+              "start_frame": 52,
+              "end_frame_inclusive": 55,
+              "start_s": 3.466666666666667,
+              "end_s_exclusive": 3.7333333333333334,
+              "duration_s": 0.2666666666666666
+            }
+          ],
+          "technical_evidence": {
+            "definition": "Exact equality of consecutive full native decoded frames or caller-declared grayscale arrays.",
+            "source_events": [
+              {
+                "type": "exact_duplicate_sequence",
+                "start_frame": 32,
+                "end_frame_inclusive": 34,
+                "start_s": 2.1333333333333333,
+                "end_s_exclusive": 2.3333333333333335,
+                "duration_s": 0.20000000000000018,
+                "validation_status": "OBJECTIVE_PIXEL_OBSERVATION",
+                "method": "All decoded OpenCV BGR channels; full frame, before grayscale conversion"
+              },
+              {
+                "type": "exact_duplicate_sequence",
+                "start_frame": 35,
+                "end_frame_inclusive": 36,
+                "start_s": 2.3333333333333335,
+                "end_s_exclusive": 2.466666666666667,
+                "duration_s": 0.1333333333333333,
+                "validation_status": "OBJECTIVE_PIXEL_OBSERVATION",
+                "method": "All decoded OpenCV BGR channels; full frame, before grayscale conversion"
+              },
+              {
+                "type": "exact_duplicate_sequence",
+                "start_frame": 37,
+                "end_frame_inclusive": 43,
+                "start_s": 2.466666666666667,
+                "end_s_exclusive": 2.933333333333333,
+                "duration_s": 0.46666666666666634,
+                "validation_status": "OBJECTIVE_PIXEL_OBSERVATION",
+                "method": "All decoded OpenCV BGR channels; full frame, before grayscale conversion"
+              },
+              {
+                "type": "exact_duplicate_sequence",
+                "start_frame": 45,
+                "end_frame_inclusive": 48,
+                "start_s": 3.0,
+                "end_s_exclusive": 3.2666666666666666,
+                "duration_s": 0.2666666666666666,
+                "validation_status": "OBJECTIVE_PIXEL_OBSERVATION",
+                "method": "All decoded OpenCV BGR channels; full frame, before grayscale conversion"
+              },
+              {
+                "type": "exact_duplicate_sequence",
+                "start_frame": 49,
+                "end_frame_inclusive": 51,
+                "start_s": 3.2666666666666666,
+                "end_s_exclusive": 3.466666666666667,
+                "duration_s": 0.20000000000000018,
+                "validation_status": "OBJECTIVE_PIXEL_OBSERVATION",
+                "method": "All decoded OpenCV BGR channels; full frame, before grayscale conversion"
+              },
+              {
+                "type": "exact_duplicate_sequence",
+                "start_frame": 52,
+                "end_frame_inclusive": 55,
+                "start_s": 3.466666666666667,
+                "end_s_exclusive": 3.7333333333333334,
+                "duration_s": 0.2666666666666666,
+                "validation_status": "OBJECTIVE_PIXEL_OBSERVATION",
+                "method": "All decoded OpenCV BGR channels; full frame, before grayscale conversion"
+              }
+            ],
+            "blank_overlap_suppressed": false,
+            "units": "duplicate pairs outside blank intervals"
+          },
+          "repeat_recommended": false,
+          "limitations": [
+            "Does not distinguish acquisition freezing from encoding/export repetition.",
+            "Low motion alone never triggers this flag; changing overlays can hide a frozen imaging field."
+          ]
+        }
+      ],
+      "nurse_review_flags": [],
+      "recording_assessment_notices": [
+        {
+          "reason_code": "IMAGE_REGION_UNAVAILABLE",
+          "message": "Imaging region could not be verified. Check the saved video and contact technical support if needed.",
+          "action": "QC_UNAVAILABLE",
+          "check_completed": false,
+          "measured_value": null,
+          "interval": null,
+          "intervals": [],
+          "technical_evidence": {
+            "region_status": "UNSUPPORTED",
+            "region_evidence": {
+              "status": "UNSUPPORTED",
+              "reason": "No reviewed region or supported pilot layout; full-frame measurements retained"
+            }
+          },
+          "repeat_recommended": false,
+          "limitations": [
+            "Noninterruptive availability notice, not a failed recording.",
+            "Full-frame checks remain available; unreviewed geometry cannot justify appearance alerts."
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "issue": "contrast",
+          "label": "Experimental QC",
+          "message": "Image contrast may be low. Please check that the required view is visible.",
+          "intervals": [
+            {
+              "start_frame": 0,
+              "end_frame_inclusive": 5,
+              "start_s": 0.0,
+              "end_s_exclusive": 0.4,
+              "duration_s": 0.4
+            },
+            {
+              "start_frame": 30,
+              "end_frame_inclusive": 70,
+              "start_s": 2.0,
+              "end_s_exclusive": 4.733333333333333,
+              "duration_s": 2.7333333333333334
+            }
+          ],
+          "time_label": "00:00.0 \u2013 00:00.4; 00:02.0 \u2013 00:04.7",
+          "event_count": 2,
+          "finding_indices": [
+            0,
+            1
+          ],
+          "display_role": "NONINTERRUPTIVE_RESEARCH_PREVIEW",
+          "suggested_check": "Image contrast may be low. Please check that the required view is visible.",
+          "repeat_recommended": false,
+          "automatic_repeat": false,
+          "authorized_clinical_warning": false,
+          "measurement_region": "full_frame_region_unavailable",
+          "region_reliability": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "issue": "detail",
+          "label": "Experimental QC",
+          "message": "Image detail may be unclear. Please review image clarity.",
+          "intervals": [
+            {
+              "start_frame": 31,
+              "end_frame_inclusive": 36,
+              "start_s": 2.0666666666666664,
+              "end_s_exclusive": 2.466666666666667,
+              "duration_s": 0.40000000000000036
+            },
+            {
+              "start_frame": 44,
+              "end_frame_inclusive": 51,
+              "start_s": 2.933333333333333,
+              "end_s_exclusive": 3.466666666666667,
+              "duration_s": 0.5333333333333337
+            },
+            {
+              "start_frame": 56,
+              "end_frame_inclusive": 59,
+              "start_s": 3.7333333333333334,
+              "end_s_exclusive": 4.0,
+              "duration_s": 0.2666666666666666
+            }
+          ],
+          "time_label": "00:02.1 \u2013 00:02.5; 00:02.9 \u2013 00:03.5; 00:03.7 \u2013 00:04.0",
+          "event_count": 3,
+          "finding_indices": [
+            2,
+            3,
+            4
+          ],
+          "display_role": "NONINTERRUPTIVE_RESEARCH_PREVIEW",
+          "suggested_check": "Image detail may be unclear. Please review image clarity.",
+          "repeat_recommended": false,
+          "automatic_repeat": false,
+          "authorized_clinical_warning": false,
+          "measurement_region": "full_frame_region_unavailable",
+          "region_reliability": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "issue": "texture",
+          "label": "Experimental QC",
+          "message": "Some images have little texture. Please check that the required view is visible.",
+          "intervals": [
+            {
+              "start_frame": 30,
+              "end_frame_inclusive": 59,
+              "start_s": 2.0,
+              "end_s_exclusive": 4.0,
+              "duration_s": 2.0
+            }
+          ],
+          "time_label": "00:02.0 \u2013 00:04.0",
+          "event_count": 1,
+          "finding_indices": [
+            5
+          ],
+          "display_role": "NONINTERRUPTIVE_RESEARCH_PREVIEW",
+          "suggested_check": "Some images have little texture. Please check that the required view is visible.",
+          "repeat_recommended": false,
+          "automatic_repeat": false,
+          "authorized_clinical_warning": false,
+          "measurement_region": "full_frame_region_unavailable",
+          "region_reliability": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "issue": "low_change",
+          "label": "Experimental QC",
+          "message": "Repeated images are also reported by the recording checks; review playback once.",
+          "intervals": [
+            {
+              "start_frame": 30,
+              "end_frame_inclusive": 61,
+              "start_s": 2.0,
+              "end_s_exclusive": 4.133333333333333,
+              "duration_s": 2.133333333333333
+            }
+          ],
+          "time_label": "00:02.0 \u2013 00:04.1",
+          "event_count": 1,
+          "finding_indices": [
+            6
+          ],
+          "display_role": "NONINTERRUPTIVE_RESEARCH_PREVIEW",
+          "suggested_check": "Repeated images are also reported by the recording checks; review playback once.",
+          "repeat_recommended": false,
+          "automatic_repeat": false,
+          "authorized_clinical_warning": false,
+          "measurement_region": "full_frame_region_unavailable",
+          "region_reliability": "INSUFFICIENT_EVIDENCE"
+        }
+      ],
+      "findings": [
+        {
+          "reason_code": "EXPERIMENTAL_CONTRAST_REVIEW",
+          "message": "Image contrast may be low. Please check that the required view is visible.",
+          "interval": {
+            "start_frame": 0,
+            "end_frame_inclusive": 5,
+            "start_s": 0.0,
+            "end_s_exclusive": 0.4,
+            "duration_s": 0.4
+          },
+          "measurement_region": "full_frame_region_unavailable",
+          "authorized_clinical_warning": false,
+          "repeat_recommended": false
+        },
+        {
+          "reason_code": "EXPERIMENTAL_CONTRAST_REVIEW",
+          "message": "Image contrast may be low. Please check that the required view is visible.",
+          "interval": {
+            "start_frame": 30,
+            "end_frame_inclusive": 70,
+            "start_s": 2.0,
+            "end_s_exclusive": 4.733333333333333,
+            "duration_s": 2.7333333333333334
+          },
+          "measurement_region": "full_frame_region_unavailable",
+          "authorized_clinical_warning": false,
+          "repeat_recommended": false
+        },
+        {
+          "reason_code": "EXPERIMENTAL_DETAIL_REVIEW",
+          "message": "Image detail may be unclear. Please review image clarity.",
+          "interval": {
+            "start_frame": 31,
+            "end_frame_inclusive": 36,
+            "start_s": 2.0666666666666664,
+            "end_s_exclusive": 2.466666666666667,
+            "duration_s": 0.40000000000000036
+          },
+          "measurement_region": "full_frame_region_unavailable",
+          "authorized_clinical_warning": false,
+          "repeat_recommended": false
+        },
+        {
+          "reason_code": "EXPERIMENTAL_DETAIL_REVIEW",
+          "message": "Image detail may be unclear. Please review image clarity.",
+          "interval": {
+            "start_frame": 44,
+            "end_frame_inclusive": 51,
+            "start_s": 2.933333333333333,
+            "end_s_exclusive": 3.466666666666667,
+            "duration_s": 0.5333333333333337
+          },
+          "measurement_region": "full_frame_region_unavailable",
+          "authorized_clinical_warning": false,
+          "repeat_recommended": false
+        },
+        {
+          "reason_code": "EXPERIMENTAL_DETAIL_REVIEW",
+          "message": "Image detail may be unclear. Please review image clarity.",
+          "interval": {
+            "start_frame": 56,
+            "end_frame_inclusive": 59,
+            "start_s": 3.7333333333333334,
+            "end_s_exclusive": 4.0,
+            "duration_s": 0.2666666666666666
+          },
+          "measurement_region": "full_frame_region_unavailable",
+          "authorized_clinical_warning": false,
+          "repeat_recommended": false
+        },
+        {
+          "reason_code": "EXPERIMENTAL_TEXTURE_REVIEW",
+          "message": "Some images have little texture. Please check that the required view is visible.",
+          "interval": {
+            "start_frame": 30,
+            "end_frame_inclusive": 59,
+            "start_s": 2.0,
+            "end_s_exclusive": 4.0,
+            "duration_s": 2.0
+          },
+          "measurement_region": "full_frame_region_unavailable",
+          "authorized_clinical_warning": false,
+          "repeat_recommended": false
+        },
+        {
+          "reason_code": "EXPERIMENTAL_LOW_CHANGE_REVIEW",
+          "message": "Little image change was detected. Please check playback and sweep completeness.",
+          "interval": {
+            "start_frame": 30,
+            "end_frame_inclusive": 61,
+            "start_s": 2.0,
+            "end_s_exclusive": 4.133333333333333,
+            "duration_s": 2.133333333333333,
+            "supporting_intervals": [
+              {
+                "start_frame": 32,
+                "end_frame_inclusive": 34,
+                "start_s": 2.1333333333333333,
+                "end_s_exclusive": 2.3333333333333335,
+                "duration_s": 0.20000000000000018,
+                "evidence_type": "OBSERVED_EXACT_PIXEL_REPEAT",
+                "interpretation": "Exact decoded repetition; freeze cause and clinical significance unknown"
+              },
+              {
+                "start_frame": 35,
+                "end_frame_inclusive": 36,
+                "start_s": 2.3333333333333335,
+                "end_s_exclusive": 2.466666666666667,
+                "duration_s": 0.1333333333333333,
+                "evidence_type": "OBSERVED_EXACT_PIXEL_REPEAT",
+                "interpretation": "Exact decoded repetition; freeze cause and clinical significance unknown"
+              },
+              {
+                "start_frame": 37,
+                "end_frame_inclusive": 43,
+                "start_s": 2.466666666666667,
+                "end_s_exclusive": 2.933333333333333,
+                "duration_s": 0.46666666666666634,
+                "evidence_type": "OBSERVED_EXACT_PIXEL_REPEAT",
+                "interpretation": "Exact decoded repetition; freeze cause and clinical significance unknown"
+              },
+              {
+                "start_frame": 45,
+                "end_frame_inclusive": 48,
+                "start_s": 3.0,
+                "end_s_exclusive": 3.2666666666666666,
+                "duration_s": 0.2666666666666666,
+                "evidence_type": "OBSERVED_EXACT_PIXEL_REPEAT",
+                "interpretation": "Exact decoded repetition; freeze cause and clinical significance unknown"
+              },
+              {
+                "start_frame": 49,
+                "end_frame_inclusive": 51,
+                "start_s": 3.2666666666666666,
+                "end_s_exclusive": 3.466666666666667,
+                "duration_s": 0.20000000000000018,
+                "evidence_type": "OBSERVED_EXACT_PIXEL_REPEAT",
+                "interpretation": "Exact decoded repetition; freeze cause and clinical significance unknown"
+              },
+              {
+                "start_frame": 52,
+                "end_frame_inclusive": 55,
+                "start_s": 3.466666666666667,
+                "end_s_exclusive": 3.7333333333333334,
+                "duration_s": 0.2666666666666666,
+                "evidence_type": "OBSERVED_EXACT_PIXEL_REPEAT",
+                "interpretation": "Exact decoded repetition; freeze cause and clinical significance unknown"
+              },
+              {
+                "start_frame": 30,
+                "end_frame_inclusive": 61,
+                "start_s": 2.0,
+                "end_s_exclusive": 4.133333333333333,
+                "duration_s": 2.133333333333333,
+                "evidence_type": "CANDIDATE_RELATIVE_LOW_CHANGE"
+              }
+            ],
+            "evidence_type": "MIXED_OBSERVATION_AND_CANDIDATE",
+            "pair_evidence": [
+              {
+                "end_frame": 30,
+                "end_s": 2.0,
+                "start_s": 1.8666666666666667,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 37.53987503051758
+              },
+              {
+                "end_frame": 31,
+                "end_s": 2.0666666666666664,
+                "start_s": 1.9333333333333333,
+                "achieved_lag_s": 0.13333333333333308,
+                "mae": 37.30224609375
+              },
+              {
+                "end_frame": 32,
+                "end_s": 2.1333333333333333,
+                "start_s": 2.0,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.9895833134651184
+              },
+              {
+                "end_frame": 33,
+                "end_s": 2.2,
+                "start_s": 2.0666666666666664,
+                "achieved_lag_s": 0.13333333333333375,
+                "mae": 0.84375
+              },
+              {
+                "end_frame": 34,
+                "end_s": 2.2666666666666666,
+                "start_s": 2.1333333333333333,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 35,
+                "end_s": 2.3333333333333335,
+                "start_s": 2.2,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0065104165114462376
+              },
+              {
+                "end_frame": 36,
+                "end_s": 2.4,
+                "start_s": 2.2666666666666666,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0065104165114462376
+              },
+              {
+                "end_frame": 37,
+                "end_s": 2.466666666666667,
+                "start_s": 2.3333333333333335,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.01171875
+              },
+              {
+                "end_frame": 38,
+                "end_s": 2.533333333333333,
+                "start_s": 2.4,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.01171875
+              },
+              {
+                "end_frame": 39,
+                "end_s": 2.6,
+                "start_s": 2.466666666666667,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 40,
+                "end_s": 2.6666666666666665,
+                "start_s": 2.533333333333333,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 41,
+                "end_s": 2.7333333333333334,
+                "start_s": 2.6,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 42,
+                "end_s": 2.8,
+                "start_s": 2.6666666666666665,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 43,
+                "end_s": 2.8666666666666667,
+                "start_s": 2.7333333333333334,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 44,
+                "end_s": 2.933333333333333,
+                "start_s": 2.8,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.02083333395421505
+              },
+              {
+                "end_frame": 45,
+                "end_s": 3.0,
+                "start_s": 2.8666666666666667,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.02067057229578495
+              },
+              {
+                "end_frame": 46,
+                "end_s": 3.0666666666666664,
+                "start_s": 2.933333333333333,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.00244140625
+              },
+              {
+                "end_frame": 47,
+                "end_s": 3.1333333333333333,
+                "start_s": 3.0,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 48,
+                "end_s": 3.2,
+                "start_s": 3.0666666666666664,
+                "achieved_lag_s": 0.13333333333333375,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 49,
+                "end_s": 3.2666666666666666,
+                "start_s": 3.1333333333333333,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.01025390625
+              },
+              {
+                "end_frame": 50,
+                "end_s": 3.3333333333333335,
+                "start_s": 3.2,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.01025390625
+              },
+              {
+                "end_frame": 51,
+                "end_s": 3.4,
+                "start_s": 3.2666666666666666,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 52,
+                "end_s": 3.466666666666667,
+                "start_s": 3.3333333333333335,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.010416666977107525
+              },
+              {
+                "end_frame": 53,
+                "end_s": 3.533333333333333,
+                "start_s": 3.4,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.010416666977107525
+              },
+              {
+                "end_frame": 54,
+                "end_s": 3.6,
+                "start_s": 3.466666666666667,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 55,
+                "end_s": 3.6666666666666665,
+                "start_s": 3.533333333333333,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 56,
+                "end_s": 3.7333333333333334,
+                "start_s": 3.6,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0416666679084301
+              },
+              {
+                "end_frame": 57,
+                "end_s": 3.8,
+                "start_s": 3.6666666666666665,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0234375
+              },
+              {
+                "end_frame": 58,
+                "end_s": 3.8666666666666667,
+                "start_s": 3.7333333333333334,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.02994791604578495
+              },
+              {
+                "end_frame": 59,
+                "end_s": 3.933333333333333,
+                "start_s": 3.8,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.015625
+              },
+              {
+                "end_frame": 60,
+                "end_s": 4.0,
+                "start_s": 3.8666666666666667,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 42.79475784301758
+              },
+              {
+                "end_frame": 61,
+                "end_s": 4.066666666666666,
+                "start_s": 3.933333333333333,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 42.19775390625
+              }
+            ]
+          },
+          "measurement_region": "full_frame_region_unavailable",
+          "authorized_clinical_warning": false,
+          "repeat_recommended": false
+        }
+      ],
+      "assessments": [
+        {
+          "issue": "darkness",
+          "method": "baseline",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "brightness",
+          "method": "baseline",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "contrast",
+          "method": "fusion",
+          "status": "CANDIDATE",
+          "event_count": 2,
+          "message": "Image contrast may be low. Please check that the required view is visible.",
+          "reason": null
+        },
+        {
+          "issue": "detail",
+          "method": "fusion",
+          "status": "CANDIDATE",
+          "event_count": 3,
+          "message": "Image detail may be unclear. Please review image clarity.",
+          "reason": null
+        },
+        {
+          "issue": "texture",
+          "method": "adaptive",
+          "status": "CANDIDATE",
+          "event_count": 1,
+          "message": "Some images have little texture. Please check that the required view is visible.",
+          "reason": null
+        },
+        {
+          "issue": "low_change",
+          "method": "fusion",
+          "status": "CANDIDATE",
+          "event_count": 1,
+          "message": "Little image change was detected. Please check playback and sweep completeness.",
+          "reason": null
+        },
+        {
+          "issue": "rapid_change",
+          "method": "fusion",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "irregular_change",
+          "method": "fusion",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        }
+      ],
+      "automatic_repeat_sweep": false,
+      "clinical_pass_fail_enabled": false
+    },
+    "elapsed_two_runs_s": 0.485
+  },
+  {
+    "file": "low_detail.mp4",
+    "sha256": "275967832f9dabafbdb625cc4ddacb9489d7cd74bdac1e6552b36d7bac8f2cf9",
+    "deterministic_reanalysis": true,
+    "expected": {
+      "baseline_status": "MEASURED",
+      "schema_version": "1.2",
+      "frames": 180,
+      "duration_s": 12.0,
+      "region": "full_frame_region_unavailable",
+      "cone_status": "UNAVAILABLE",
+      "objective_recording_flags": [],
+      "nurse_review_flags": [],
+      "recording_assessment_notices": [
+        {
+          "reason_code": "IMAGE_REGION_UNAVAILABLE",
+          "message": "Imaging region could not be verified. Check the saved video and contact technical support if needed.",
+          "action": "QC_UNAVAILABLE",
+          "check_completed": false,
+          "measured_value": null,
+          "interval": null,
+          "intervals": [],
+          "technical_evidence": {
+            "region_status": "UNSUPPORTED",
+            "region_evidence": {
+              "status": "UNSUPPORTED",
+              "reason": "No reviewed region or supported pilot layout; full-frame measurements retained"
+            }
+          },
+          "repeat_recommended": false,
+          "limitations": [
+            "Noninterruptive availability notice, not a failed recording.",
+            "Full-frame checks remain available; unreviewed geometry cannot justify appearance alerts."
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "issue": "contrast",
+          "label": "Experimental QC",
+          "message": "Image contrast may be low. Please check that the required view is visible.",
+          "intervals": [
+            {
+              "start_frame": 0,
+              "end_frame_inclusive": 5,
+              "start_s": 0.0,
+              "end_s_exclusive": 0.4,
+              "duration_s": 0.4
+            },
+            {
+              "start_frame": 30,
+              "end_frame_inclusive": 71,
+              "start_s": 2.0,
+              "end_s_exclusive": 4.8,
+              "duration_s": 2.8
+            }
+          ],
+          "time_label": "00:00.0 \u2013 00:00.4; 00:02.0 \u2013 00:04.8",
+          "event_count": 2,
+          "finding_indices": [
+            0,
+            1
+          ],
+          "display_role": "NONINTERRUPTIVE_RESEARCH_PREVIEW",
+          "suggested_check": "Image contrast may be low. Please check that the required view is visible.",
+          "repeat_recommended": false,
+          "automatic_repeat": false,
+          "authorized_clinical_warning": false,
+          "measurement_region": "full_frame_region_unavailable",
+          "region_reliability": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "issue": "detail",
+          "label": "Experimental QC",
+          "message": "Image detail may be unclear. Please review image clarity.",
+          "intervals": [
+            {
+              "start_frame": 30,
+              "end_frame_inclusive": 59,
+              "start_s": 2.0,
+              "end_s_exclusive": 4.0,
+              "duration_s": 2.0
+            }
+          ],
+          "time_label": "00:02.0 \u2013 00:04.0",
+          "event_count": 1,
+          "finding_indices": [
+            2
+          ],
+          "display_role": "NONINTERRUPTIVE_RESEARCH_PREVIEW",
+          "suggested_check": "Image detail may be unclear. Please review image clarity.",
+          "repeat_recommended": false,
+          "automatic_repeat": false,
+          "authorized_clinical_warning": false,
+          "measurement_region": "full_frame_region_unavailable",
+          "region_reliability": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "issue": "low_change",
+          "label": "Experimental QC",
+          "message": "Little image change was detected. Please check playback and sweep completeness.",
+          "intervals": [
+            {
+              "start_frame": 32,
+              "end_frame_inclusive": 59,
+              "start_s": 2.1333333333333333,
+              "end_s_exclusive": 4.0,
+              "duration_s": 1.8666666666666667
+            }
+          ],
+          "time_label": "00:02.1 \u2013 00:04.0",
+          "event_count": 1,
+          "finding_indices": [
+            3
+          ],
+          "display_role": "NONINTERRUPTIVE_RESEARCH_PREVIEW",
+          "suggested_check": "Little image change was detected. Please check playback and sweep completeness.",
+          "repeat_recommended": false,
+          "automatic_repeat": false,
+          "authorized_clinical_warning": false,
+          "measurement_region": "full_frame_region_unavailable",
+          "region_reliability": "INSUFFICIENT_EVIDENCE"
+        }
+      ],
+      "findings": [
+        {
+          "reason_code": "EXPERIMENTAL_CONTRAST_REVIEW",
+          "message": "Image contrast may be low. Please check that the required view is visible.",
+          "interval": {
+            "start_frame": 0,
+            "end_frame_inclusive": 5,
+            "start_s": 0.0,
+            "end_s_exclusive": 0.4,
+            "duration_s": 0.4
+          },
+          "measurement_region": "full_frame_region_unavailable",
+          "authorized_clinical_warning": false,
+          "repeat_recommended": false
+        },
+        {
+          "reason_code": "EXPERIMENTAL_CONTRAST_REVIEW",
+          "message": "Image contrast may be low. Please check that the required view is visible.",
+          "interval": {
+            "start_frame": 30,
+            "end_frame_inclusive": 71,
+            "start_s": 2.0,
+            "end_s_exclusive": 4.8,
+            "duration_s": 2.8
+          },
+          "measurement_region": "full_frame_region_unavailable",
+          "authorized_clinical_warning": false,
+          "repeat_recommended": false
+        },
+        {
+          "reason_code": "EXPERIMENTAL_DETAIL_REVIEW",
+          "message": "Image detail may be unclear. Please review image clarity.",
+          "interval": {
+            "start_frame": 30,
+            "end_frame_inclusive": 59,
+            "start_s": 2.0,
+            "end_s_exclusive": 4.0,
+            "duration_s": 2.0
+          },
+          "measurement_region": "full_frame_region_unavailable",
+          "authorized_clinical_warning": false,
+          "repeat_recommended": false
+        },
+        {
+          "reason_code": "EXPERIMENTAL_LOW_CHANGE_REVIEW",
+          "message": "Little image change was detected. Please check playback and sweep completeness.",
+          "interval": {
+            "start_frame": 32,
+            "end_frame_inclusive": 59,
+            "start_s": 2.1333333333333333,
+            "end_s_exclusive": 4.0,
+            "duration_s": 1.8666666666666667,
+            "supporting_intervals": [
+              {
+                "start_frame": 32,
+                "end_frame_inclusive": 59,
+                "start_s": 2.1333333333333333,
+                "end_s_exclusive": 4.0,
+                "duration_s": 1.8666666666666667,
+                "evidence_type": "CANDIDATE_RELATIVE_LOW_CHANGE"
+              }
+            ],
+            "evidence_type": "CANDIDATE_RELATIVE_LOW_CHANGE",
+            "pair_evidence": [
+              {
+                "end_frame": 32,
+                "end_s": 2.1333333333333333,
+                "start_s": 2.0,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 4.21875
+              },
+              {
+                "end_frame": 33,
+                "end_s": 2.2,
+                "start_s": 2.0666666666666664,
+                "achieved_lag_s": 0.13333333333333375,
+                "mae": 2.5208332538604736
+              },
+              {
+                "end_frame": 34,
+                "end_s": 2.2666666666666666,
+                "start_s": 2.1333333333333333,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.5416666865348816
+              },
+              {
+                "end_frame": 35,
+                "end_s": 2.3333333333333335,
+                "start_s": 2.2,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 2.78125
+              },
+              {
+                "end_frame": 36,
+                "end_s": 2.4,
+                "start_s": 2.2666666666666666,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 2.84375
+              },
+              {
+                "end_frame": 37,
+                "end_s": 2.466666666666667,
+                "start_s": 2.3333333333333335,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.2708333432674408
+              },
+              {
+                "end_frame": 38,
+                "end_s": 2.533333333333333,
+                "start_s": 2.4,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 2.1979167461395264
+              },
+              {
+                "end_frame": 39,
+                "end_s": 2.6,
+                "start_s": 2.466666666666667,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 3.1354167461395264
+              },
+              {
+                "end_frame": 40,
+                "end_s": 2.6666666666666665,
+                "start_s": 2.533333333333333,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.9791666865348816
+              },
+              {
+                "end_frame": 41,
+                "end_s": 2.7333333333333334,
+                "start_s": 2.6,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 2.1458332538604736
+              },
+              {
+                "end_frame": 42,
+                "end_s": 2.8,
+                "start_s": 2.6666666666666665,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 3.0208332538604736
+              },
+              {
+                "end_frame": 43,
+                "end_s": 2.8666666666666667,
+                "start_s": 2.7333333333333334,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 1.53125
+              },
+              {
+                "end_frame": 44,
+                "end_s": 2.933333333333333,
+                "start_s": 2.8,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 1.6770833730697632
+              },
+              {
+                "end_frame": 45,
+                "end_s": 3.0,
+                "start_s": 2.8666666666666667,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 3.3854167461395264
+              },
+              {
+                "end_frame": 46,
+                "end_s": 3.0666666666666664,
+                "start_s": 2.933333333333333,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 1.5833333730697632
+              },
+              {
+                "end_frame": 47,
+                "end_s": 3.1333333333333333,
+                "start_s": 3.0,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 1.4479166269302368
+              },
+              {
+                "end_frame": 48,
+                "end_s": 3.2,
+                "start_s": 3.0666666666666664,
+                "achieved_lag_s": 0.13333333333333375,
+                "mae": 3.28125
+              },
+              {
+                "end_frame": 49,
+                "end_s": 3.2666666666666666,
+                "start_s": 3.1333333333333333,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 2.1354167461395264
+              },
+              {
+                "end_frame": 50,
+                "end_s": 3.3333333333333335,
+                "start_s": 3.2,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.9583333134651184
+              },
+              {
+                "end_frame": 51,
+                "end_s": 3.4,
+                "start_s": 3.2666666666666666,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 3.0833332538604736
+              },
+              {
+                "end_frame": 52,
+                "end_s": 3.466666666666667,
+                "start_s": 3.3333333333333335,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 2.9375
+              },
+              {
+                "end_frame": 53,
+                "end_s": 3.533333333333333,
+                "start_s": 3.4,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.5833333134651184
+              },
+              {
+                "end_frame": 54,
+                "end_s": 3.6,
+                "start_s": 3.466666666666667,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 3.2916667461395264
+              },
+              {
+                "end_frame": 55,
+                "end_s": 3.6666666666666665,
+                "start_s": 3.533333333333333,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 2.8125
+              },
+              {
+                "end_frame": 56,
+                "end_s": 3.7333333333333334,
+                "start_s": 3.6,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0416666679084301
+              },
+              {
+                "end_frame": 57,
+                "end_s": 3.8,
+                "start_s": 3.6666666666666665,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 2.9166667461395264
+              },
+              {
+                "end_frame": 58,
+                "end_s": 3.8666666666666667,
+                "start_s": 3.7333333333333334,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 3.125
+              },
+              {
+                "end_frame": 59,
+                "end_s": 3.933333333333333,
+                "start_s": 3.8,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.40625
+              }
+            ]
+          },
+          "measurement_region": "full_frame_region_unavailable",
+          "authorized_clinical_warning": false,
+          "repeat_recommended": false
+        }
+      ],
+      "assessments": [
+        {
+          "issue": "darkness",
+          "method": "baseline",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "brightness",
+          "method": "baseline",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "contrast",
+          "method": "fusion",
+          "status": "CANDIDATE",
+          "event_count": 2,
+          "message": "Image contrast may be low. Please check that the required view is visible.",
+          "reason": null
+        },
+        {
+          "issue": "detail",
+          "method": "fusion",
+          "status": "CANDIDATE",
+          "event_count": 1,
+          "message": "Image detail may be unclear. Please review image clarity.",
+          "reason": null
+        },
+        {
+          "issue": "texture",
+          "method": "adaptive",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "low_change",
+          "method": "fusion",
+          "status": "CANDIDATE",
+          "event_count": 1,
+          "message": "Little image change was detected. Please check playback and sweep completeness.",
+          "reason": null
+        },
+        {
+          "issue": "rapid_change",
+          "method": "fusion",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "irregular_change",
+          "method": "fusion",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        }
+      ],
+      "automatic_repeat_sweep": false,
+      "clinical_pass_fail_enabled": false
+    },
+    "elapsed_two_runs_s": 0.459
+  },
+  {
+    "file": "persistent_bright.mp4",
+    "sha256": "f61874b032125ad6c6b398f138cfe50cb583f725437e04086d6620c9c216deed",
+    "deterministic_reanalysis": true,
+    "expected": {
+      "baseline_status": "MEASURED",
+      "schema_version": "1.2",
+      "frames": 180,
+      "duration_s": 12.0,
+      "region": "full_frame_region_unavailable",
+      "cone_status": "UNAVAILABLE",
+      "objective_recording_flags": [],
+      "nurse_review_flags": [],
+      "recording_assessment_notices": [
+        {
+          "reason_code": "IMAGE_REGION_UNAVAILABLE",
+          "message": "Imaging region could not be verified. Check the saved video and contact technical support if needed.",
+          "action": "QC_UNAVAILABLE",
+          "check_completed": false,
+          "measured_value": null,
+          "interval": null,
+          "intervals": [],
+          "technical_evidence": {
+            "region_status": "UNSUPPORTED",
+            "region_evidence": {
+              "status": "UNSUPPORTED",
+              "reason": "No reviewed region or supported pilot layout; full-frame measurements retained"
+            }
+          },
+          "repeat_recommended": false,
+          "limitations": [
+            "Noninterruptive availability notice, not a failed recording.",
+            "Full-frame checks remain available; unreviewed geometry cannot justify appearance alerts."
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "issue": "brightness",
+          "label": "Experimental QC",
+          "message": "Some images look very bright. Please check image visibility and settings.",
+          "intervals": [
+            {
+              "start_frame": 0,
+              "end_frame_inclusive": 179,
+              "start_s": 0.0,
+              "end_s_exclusive": 12.0,
+              "duration_s": 12.0
+            }
+          ],
+          "time_label": "00:00.0 \u2013 00:12.0",
+          "event_count": 1,
+          "finding_indices": [
+            0
+          ],
+          "display_role": "NONINTERRUPTIVE_RESEARCH_PREVIEW",
+          "suggested_check": "Some images look very bright. Please check image visibility and settings.",
+          "repeat_recommended": false,
+          "automatic_repeat": false,
+          "authorized_clinical_warning": false,
+          "measurement_region": "full_frame_region_unavailable",
+          "region_reliability": "INSUFFICIENT_EVIDENCE"
+        }
+      ],
+      "findings": [
+        {
+          "reason_code": "EXPERIMENTAL_BRIGHTNESS_REVIEW",
+          "message": "Some images look very bright. Please check image visibility and settings.",
+          "interval": {
+            "start_frame": 0,
+            "end_frame_inclusive": 179,
+            "start_s": 0.0,
+            "end_s_exclusive": 12.0,
+            "duration_s": 12.0
+          },
+          "measurement_region": "full_frame_region_unavailable",
+          "authorized_clinical_warning": false,
+          "repeat_recommended": false
+        }
+      ],
+      "assessments": [
+        {
+          "issue": "darkness",
+          "method": "baseline",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "brightness",
+          "method": "baseline",
+          "status": "CANDIDATE",
+          "event_count": 1,
+          "message": "Some images look very bright. Please check image visibility and settings.",
+          "reason": null
+        },
+        {
+          "issue": "contrast",
+          "method": "fusion",
+          "status": "UNAVAILABLE",
+          "event_count": 0,
+          "message": "Assessment unavailable.",
+          "reason": "No justified nonredundant fusion candidate; retain supporting measurement"
+        },
+        {
+          "issue": "detail",
+          "method": "fusion",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "texture",
+          "method": "adaptive",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "low_change",
+          "method": "fusion",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "rapid_change",
+          "method": "fusion",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "irregular_change",
+          "method": "fusion",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        }
+      ],
+      "automatic_repeat_sweep": false,
+      "clinical_pass_fail_enabled": false
+    },
+    "elapsed_two_runs_s": 0.435
+  },
+  {
+    "file": "persistent_dark.mp4",
+    "sha256": "58b9261f10cc569187c0c0fd9e990d04ec5e76f754e75f52a91ed66cad12c936",
+    "deterministic_reanalysis": true,
+    "expected": {
+      "baseline_status": "MEASURED",
+      "schema_version": "1.2",
+      "frames": 180,
+      "duration_s": 12.0,
+      "region": "full_frame_region_unavailable",
+      "cone_status": "UNAVAILABLE",
+      "objective_recording_flags": [],
+      "nurse_review_flags": [],
+      "recording_assessment_notices": [
+        {
+          "reason_code": "IMAGE_REGION_UNAVAILABLE",
+          "message": "Imaging region could not be verified. Check the saved video and contact technical support if needed.",
+          "action": "QC_UNAVAILABLE",
+          "check_completed": false,
+          "measured_value": null,
+          "interval": null,
+          "intervals": [],
+          "technical_evidence": {
+            "region_status": "UNSUPPORTED",
+            "region_evidence": {
+              "status": "UNSUPPORTED",
+              "reason": "No reviewed region or supported pilot layout; full-frame measurements retained"
+            }
+          },
+          "repeat_recommended": false,
+          "limitations": [
+            "Noninterruptive availability notice, not a failed recording.",
+            "Full-frame checks remain available; unreviewed geometry cannot justify appearance alerts."
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "issue": "darkness",
+          "label": "Experimental QC",
+          "message": "Some images look very dark. Please check image visibility and settings.",
+          "intervals": [
+            {
+              "start_frame": 0,
+              "end_frame_inclusive": 179,
+              "start_s": 0.0,
+              "end_s_exclusive": 12.0,
+              "duration_s": 12.0
+            }
+          ],
+          "time_label": "00:00.0 \u2013 00:12.0",
+          "event_count": 1,
+          "finding_indices": [
+            0
+          ],
+          "display_role": "NONINTERRUPTIVE_RESEARCH_PREVIEW",
+          "suggested_check": "Some images look very dark. Please check image visibility and settings.",
+          "repeat_recommended": false,
+          "automatic_repeat": false,
+          "authorized_clinical_warning": false,
+          "measurement_region": "full_frame_region_unavailable",
+          "region_reliability": "INSUFFICIENT_EVIDENCE"
+        }
+      ],
+      "findings": [
+        {
+          "reason_code": "EXPERIMENTAL_DARKNESS_REVIEW",
+          "message": "Some images look very dark. Please check image visibility and settings.",
+          "interval": {
+            "start_frame": 0,
+            "end_frame_inclusive": 179,
+            "start_s": 0.0,
+            "end_s_exclusive": 12.0,
+            "duration_s": 12.0
+          },
+          "measurement_region": "full_frame_region_unavailable",
+          "authorized_clinical_warning": false,
+          "repeat_recommended": false
+        }
+      ],
+      "assessments": [
+        {
+          "issue": "darkness",
+          "method": "baseline",
+          "status": "CANDIDATE",
+          "event_count": 1,
+          "message": "Some images look very dark. Please check image visibility and settings.",
+          "reason": null
+        },
+        {
+          "issue": "brightness",
+          "method": "baseline",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "contrast",
+          "method": "fusion",
+          "status": "UNAVAILABLE",
+          "event_count": 0,
+          "message": "Assessment unavailable.",
+          "reason": "No justified nonredundant fusion candidate; retain supporting measurement"
+        },
+        {
+          "issue": "detail",
+          "method": "fusion",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "texture",
+          "method": "adaptive",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "low_change",
+          "method": "fusion",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "rapid_change",
+          "method": "fusion",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "irregular_change",
+          "method": "fusion",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        }
+      ],
+      "automatic_repeat_sweep": false,
+      "clinical_pass_fail_enabled": false
+    },
+    "elapsed_two_runs_s": 0.41
+  },
+  {
+    "file": "short_bright.mp4",
+    "sha256": "632e594995b53f56336a9a8c171ea77413f06cb3956cf418385b2ac7e175762a",
+    "deterministic_reanalysis": true,
+    "expected": {
+      "baseline_status": "MEASURED",
+      "schema_version": "1.2",
+      "frames": 180,
+      "duration_s": 12.0,
+      "region": "full_frame_region_unavailable",
+      "cone_status": "UNAVAILABLE",
+      "objective_recording_flags": [],
+      "nurse_review_flags": [],
+      "recording_assessment_notices": [
+        {
+          "reason_code": "IMAGE_REGION_UNAVAILABLE",
+          "message": "Imaging region could not be verified. Check the saved video and contact technical support if needed.",
+          "action": "QC_UNAVAILABLE",
+          "check_completed": false,
+          "measured_value": null,
+          "interval": null,
+          "intervals": [],
+          "technical_evidence": {
+            "region_status": "UNSUPPORTED",
+            "region_evidence": {
+              "status": "UNSUPPORTED",
+              "reason": "No reviewed region or supported pilot layout; full-frame measurements retained"
+            }
+          },
+          "repeat_recommended": false,
+          "limitations": [
+            "Noninterruptive availability notice, not a failed recording.",
+            "Full-frame checks remain available; unreviewed geometry cannot justify appearance alerts."
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "issue": "brightness",
+          "label": "Experimental QC",
+          "message": "Some images look very bright. Please check image visibility and settings.",
+          "intervals": [
+            {
+              "start_frame": 30,
+              "end_frame_inclusive": 35,
+              "start_s": 2.0,
+              "end_s_exclusive": 2.4,
+              "duration_s": 0.3999999999999999
+            }
+          ],
+          "time_label": "00:02.0 \u2013 00:02.4",
+          "event_count": 1,
+          "finding_indices": [
+            0
+          ],
+          "display_role": "NONINTERRUPTIVE_RESEARCH_PREVIEW",
+          "suggested_check": "Some images look very bright. Please check image visibility and settings.",
+          "repeat_recommended": false,
+          "automatic_repeat": false,
+          "authorized_clinical_warning": false,
+          "measurement_region": "full_frame_region_unavailable",
+          "region_reliability": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "issue": "contrast",
+          "label": "Experimental QC",
+          "message": "Image contrast may be low. Please check that the required view is visible.",
+          "intervals": [
+            {
+              "start_frame": 0,
+              "end_frame_inclusive": 6,
+              "start_s": 0.0,
+              "end_s_exclusive": 0.4666666666666667,
+              "duration_s": 0.4666666666666667
+            }
+          ],
+          "time_label": "00:00.0 \u2013 00:00.5",
+          "event_count": 1,
+          "finding_indices": [
+            1
+          ],
+          "display_role": "NONINTERRUPTIVE_RESEARCH_PREVIEW",
+          "suggested_check": "Image contrast may be low. Please check that the required view is visible.",
+          "repeat_recommended": false,
+          "automatic_repeat": false,
+          "authorized_clinical_warning": false,
+          "measurement_region": "full_frame_region_unavailable",
+          "region_reliability": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "issue": "detail",
+          "label": "Experimental QC",
+          "message": "Image detail may be unclear. Please review image clarity.",
+          "intervals": [
+            {
+              "start_frame": 30,
+              "end_frame_inclusive": 35,
+              "start_s": 2.0,
+              "end_s_exclusive": 2.4,
+              "duration_s": 0.3999999999999999
+            }
+          ],
+          "time_label": "00:02.0 \u2013 00:02.4",
+          "event_count": 1,
+          "finding_indices": [
+            2
+          ],
+          "display_role": "NONINTERRUPTIVE_RESEARCH_PREVIEW",
+          "suggested_check": "Image detail may be unclear. Please review image clarity.",
+          "repeat_recommended": false,
+          "automatic_repeat": false,
+          "authorized_clinical_warning": false,
+          "measurement_region": "full_frame_region_unavailable",
+          "region_reliability": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "issue": "texture",
+          "label": "Experimental QC",
+          "message": "Some images have little texture. Please check that the required view is visible.",
+          "intervals": [
+            {
+              "start_frame": 29,
+              "end_frame_inclusive": 35,
+              "start_s": 1.9333333333333333,
+              "end_s_exclusive": 2.4,
+              "duration_s": 0.46666666666666656
+            }
+          ],
+          "time_label": "00:01.9 \u2013 00:02.4",
+          "event_count": 1,
+          "finding_indices": [
+            3
+          ],
+          "display_role": "NONINTERRUPTIVE_RESEARCH_PREVIEW",
+          "suggested_check": "Some images have little texture. Please check that the required view is visible.",
+          "repeat_recommended": false,
+          "automatic_repeat": false,
+          "authorized_clinical_warning": false,
+          "measurement_region": "full_frame_region_unavailable",
+          "region_reliability": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "issue": "low_change",
+          "label": "Experimental QC",
+          "message": "Little image change was detected. Please check playback and sweep completeness.",
+          "intervals": [
+            {
+              "start_frame": 32,
+              "end_frame_inclusive": 35,
+              "start_s": 2.1333333333333333,
+              "end_s_exclusive": 2.4,
+              "duration_s": 0.2666666666666666
+            }
+          ],
+          "time_label": "00:02.1 \u2013 00:02.4",
+          "event_count": 1,
+          "finding_indices": [
+            4
+          ],
+          "display_role": "NONINTERRUPTIVE_RESEARCH_PREVIEW",
+          "suggested_check": "Little image change was detected. Please check playback and sweep completeness.",
+          "repeat_recommended": false,
+          "automatic_repeat": false,
+          "authorized_clinical_warning": false,
+          "measurement_region": "full_frame_region_unavailable",
+          "region_reliability": "INSUFFICIENT_EVIDENCE"
+        }
+      ],
+      "findings": [
+        {
+          "reason_code": "EXPERIMENTAL_BRIGHTNESS_REVIEW",
+          "message": "Some images look very bright. Please check image visibility and settings.",
+          "interval": {
+            "start_frame": 30,
+            "end_frame_inclusive": 35,
+            "start_s": 2.0,
+            "end_s_exclusive": 2.4,
+            "duration_s": 0.3999999999999999
+          },
+          "measurement_region": "full_frame_region_unavailable",
+          "authorized_clinical_warning": false,
+          "repeat_recommended": false
+        },
+        {
+          "reason_code": "EXPERIMENTAL_CONTRAST_REVIEW",
+          "message": "Image contrast may be low. Please check that the required view is visible.",
+          "interval": {
+            "start_frame": 0,
+            "end_frame_inclusive": 6,
+            "start_s": 0.0,
+            "end_s_exclusive": 0.4666666666666667,
+            "duration_s": 0.4666666666666667
+          },
+          "measurement_region": "full_frame_region_unavailable",
+          "authorized_clinical_warning": false,
+          "repeat_recommended": false
+        },
+        {
+          "reason_code": "EXPERIMENTAL_DETAIL_REVIEW",
+          "message": "Image detail may be unclear. Please review image clarity.",
+          "interval": {
+            "start_frame": 30,
+            "end_frame_inclusive": 35,
+            "start_s": 2.0,
+            "end_s_exclusive": 2.4,
+            "duration_s": 0.3999999999999999
+          },
+          "measurement_region": "full_frame_region_unavailable",
+          "authorized_clinical_warning": false,
+          "repeat_recommended": false
+        },
+        {
+          "reason_code": "EXPERIMENTAL_TEXTURE_REVIEW",
+          "message": "Some images have little texture. Please check that the required view is visible.",
+          "interval": {
+            "start_frame": 29,
+            "end_frame_inclusive": 35,
+            "start_s": 1.9333333333333333,
+            "end_s_exclusive": 2.4,
+            "duration_s": 0.46666666666666656
+          },
+          "measurement_region": "full_frame_region_unavailable",
+          "authorized_clinical_warning": false,
+          "repeat_recommended": false
+        },
+        {
+          "reason_code": "EXPERIMENTAL_LOW_CHANGE_REVIEW",
+          "message": "Little image change was detected. Please check playback and sweep completeness.",
+          "interval": {
+            "start_frame": 32,
+            "end_frame_inclusive": 35,
+            "start_s": 2.1333333333333333,
+            "end_s_exclusive": 2.4,
+            "duration_s": 0.2666666666666666,
+            "supporting_intervals": [
+              {
+                "start_frame": 32,
+                "end_frame_inclusive": 35,
+                "start_s": 2.1333333333333333,
+                "end_s_exclusive": 2.4,
+                "duration_s": 0.2666666666666666,
+                "evidence_type": "CANDIDATE_RELATIVE_LOW_CHANGE"
+              }
+            ],
+            "evidence_type": "CANDIDATE_RELATIVE_LOW_CHANGE",
+            "pair_evidence": [
+              {
+                "end_frame": 32,
+                "end_s": 2.1333333333333333,
+                "start_s": 2.0,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 3.3421223163604736
+              },
+              {
+                "end_frame": 33,
+                "end_s": 2.2,
+                "start_s": 2.0666666666666664,
+                "achieved_lag_s": 0.13333333333333375,
+                "mae": 2.43896484375
+              },
+              {
+                "end_frame": 34,
+                "end_s": 2.2666666666666666,
+                "start_s": 2.1333333333333333,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 3.7721354961395264
+              },
+              {
+                "end_frame": 35,
+                "end_s": 2.3333333333333335,
+                "start_s": 2.2,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 2.7307941913604736
+              }
+            ]
+          },
+          "measurement_region": "full_frame_region_unavailable",
+          "authorized_clinical_warning": false,
+          "repeat_recommended": false
+        }
+      ],
+      "assessments": [
+        {
+          "issue": "darkness",
+          "method": "baseline",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "brightness",
+          "method": "baseline",
+          "status": "CANDIDATE",
+          "event_count": 1,
+          "message": "Some images look very bright. Please check image visibility and settings.",
+          "reason": null
+        },
+        {
+          "issue": "contrast",
+          "method": "fusion",
+          "status": "CANDIDATE",
+          "event_count": 1,
+          "message": "Image contrast may be low. Please check that the required view is visible.",
+          "reason": null
+        },
+        {
+          "issue": "detail",
+          "method": "fusion",
+          "status": "CANDIDATE",
+          "event_count": 1,
+          "message": "Image detail may be unclear. Please review image clarity.",
+          "reason": null
+        },
+        {
+          "issue": "texture",
+          "method": "adaptive",
+          "status": "CANDIDATE",
+          "event_count": 1,
+          "message": "Some images have little texture. Please check that the required view is visible.",
+          "reason": null
+        },
+        {
+          "issue": "low_change",
+          "method": "fusion",
+          "status": "CANDIDATE",
+          "event_count": 1,
+          "message": "Little image change was detected. Please check playback and sweep completeness.",
+          "reason": null
+        },
+        {
+          "issue": "rapid_change",
+          "method": "fusion",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "irregular_change",
+          "method": "fusion",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        }
+      ],
+      "automatic_repeat_sweep": false,
+      "clinical_pass_fail_enabled": false
+    },
+    "elapsed_two_runs_s": 0.46
+  },
+  {
+    "file": "short_dark.mp4",
+    "sha256": "3e862d753820014ef2f12510004d67016ee5b5c78aab780a0daf5424548046f5",
+    "deterministic_reanalysis": true,
+    "expected": {
+      "baseline_status": "MEASURED",
+      "schema_version": "1.2",
+      "frames": 180,
+      "duration_s": 12.0,
+      "region": "full_frame_region_unavailable",
+      "cone_status": "UNAVAILABLE",
+      "objective_recording_flags": [
+        {
+          "reason_code": "REPEATED_IMAGES_DETECTED",
+          "message": "Repeated images were detected. Please check playback.",
+          "action": "REVIEW_RECORDING",
+          "check_completed": true,
+          "measured_value": 1,
+          "interval": {
+            "start_frame": 33,
+            "end_frame_inclusive": 34,
+            "start_s": 2.2,
+            "end_s_exclusive": 2.3333333333333335,
+            "duration_s": 0.1333333333333333
+          },
+          "intervals": [
+            {
+              "start_frame": 33,
+              "end_frame_inclusive": 34,
+              "start_s": 2.2,
+              "end_s_exclusive": 2.3333333333333335,
+              "duration_s": 0.1333333333333333
+            }
+          ],
+          "technical_evidence": {
+            "definition": "Exact equality of consecutive full native decoded frames or caller-declared grayscale arrays.",
+            "source_events": [
+              {
+                "type": "exact_duplicate_sequence",
+                "start_frame": 33,
+                "end_frame_inclusive": 34,
+                "start_s": 2.2,
+                "end_s_exclusive": 2.3333333333333335,
+                "duration_s": 0.1333333333333333,
+                "validation_status": "OBJECTIVE_PIXEL_OBSERVATION",
+                "method": "All decoded OpenCV BGR channels; full frame, before grayscale conversion"
+              }
+            ],
+            "blank_overlap_suppressed": false,
+            "units": "duplicate pairs outside blank intervals"
+          },
+          "repeat_recommended": false,
+          "limitations": [
+            "Does not distinguish acquisition freezing from encoding/export repetition.",
+            "Low motion alone never triggers this flag; changing overlays can hide a frozen imaging field."
+          ]
+        }
+      ],
+      "nurse_review_flags": [],
+      "recording_assessment_notices": [
+        {
+          "reason_code": "IMAGE_REGION_UNAVAILABLE",
+          "message": "Imaging region could not be verified. Check the saved video and contact technical support if needed.",
+          "action": "QC_UNAVAILABLE",
+          "check_completed": false,
+          "measured_value": null,
+          "interval": null,
+          "intervals": [],
+          "technical_evidence": {
+            "region_status": "UNSUPPORTED",
+            "region_evidence": {
+              "status": "UNSUPPORTED",
+              "reason": "No reviewed region or supported pilot layout; full-frame measurements retained"
+            }
+          },
+          "repeat_recommended": false,
+          "limitations": [
+            "Noninterruptive availability notice, not a failed recording.",
+            "Full-frame checks remain available; unreviewed geometry cannot justify appearance alerts."
+          ]
+        }
+      ],
+      "cards": [
+        {
+          "issue": "darkness",
+          "label": "Experimental QC",
+          "message": "Some images look very dark. Please check image visibility and settings.",
+          "intervals": [
+            {
+              "start_frame": 30,
+              "end_frame_inclusive": 35,
+              "start_s": 2.0,
+              "end_s_exclusive": 2.4,
+              "duration_s": 0.3999999999999999
+            }
+          ],
+          "time_label": "00:02.0 \u2013 00:02.4",
+          "event_count": 1,
+          "finding_indices": [
+            0
+          ],
+          "display_role": "NONINTERRUPTIVE_RESEARCH_PREVIEW",
+          "suggested_check": "Some images look very dark. Please check image visibility and settings.",
+          "repeat_recommended": false,
+          "automatic_repeat": false,
+          "authorized_clinical_warning": false,
+          "measurement_region": "full_frame_region_unavailable",
+          "region_reliability": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "issue": "contrast",
+          "label": "Experimental QC",
+          "message": "Image contrast may be low. Please check that the required view is visible.",
+          "intervals": [
+            {
+              "start_frame": 0,
+              "end_frame_inclusive": 7,
+              "start_s": 0.0,
+              "end_s_exclusive": 0.5333333333333333,
+              "duration_s": 0.5333333333333333
+            },
+            {
+              "start_frame": 36,
+              "end_frame_inclusive": 40,
+              "start_s": 2.4,
+              "end_s_exclusive": 2.7333333333333334,
+              "duration_s": 0.3333333333333335
+            }
+          ],
+          "time_label": "00:00.0 \u2013 00:00.5; 00:02.4 \u2013 00:02.7",
+          "event_count": 2,
+          "finding_indices": [
+            1,
+            2
+          ],
+          "display_role": "NONINTERRUPTIVE_RESEARCH_PREVIEW",
+          "suggested_check": "Image contrast may be low. Please check that the required view is visible.",
+          "repeat_recommended": false,
+          "automatic_repeat": false,
+          "authorized_clinical_warning": false,
+          "measurement_region": "full_frame_region_unavailable",
+          "region_reliability": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "issue": "texture",
+          "label": "Experimental QC",
+          "message": "Some images have little texture. Please check that the required view is visible.",
+          "intervals": [
+            {
+              "start_frame": 30,
+              "end_frame_inclusive": 35,
+              "start_s": 2.0,
+              "end_s_exclusive": 2.4,
+              "duration_s": 0.3999999999999999
+            }
+          ],
+          "time_label": "00:02.0 \u2013 00:02.4",
+          "event_count": 1,
+          "finding_indices": [
+            3
+          ],
+          "display_role": "NONINTERRUPTIVE_RESEARCH_PREVIEW",
+          "suggested_check": "Some images have little texture. Please check that the required view is visible.",
+          "repeat_recommended": false,
+          "automatic_repeat": false,
+          "authorized_clinical_warning": false,
+          "measurement_region": "full_frame_region_unavailable",
+          "region_reliability": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "issue": "low_change",
+          "label": "Experimental QC",
+          "message": "Repeated images are also reported by the recording checks; review playback once.",
+          "intervals": [
+            {
+              "start_frame": 32,
+              "end_frame_inclusive": 35,
+              "start_s": 2.1333333333333333,
+              "end_s_exclusive": 2.4,
+              "duration_s": 0.2666666666666666
+            }
+          ],
+          "time_label": "00:02.1 \u2013 00:02.4",
+          "event_count": 1,
+          "finding_indices": [
+            4
+          ],
+          "display_role": "NONINTERRUPTIVE_RESEARCH_PREVIEW",
+          "suggested_check": "Repeated images are also reported by the recording checks; review playback once.",
+          "repeat_recommended": false,
+          "automatic_repeat": false,
+          "authorized_clinical_warning": false,
+          "measurement_region": "full_frame_region_unavailable",
+          "region_reliability": "INSUFFICIENT_EVIDENCE"
+        }
+      ],
+      "findings": [
+        {
+          "reason_code": "EXPERIMENTAL_DARKNESS_REVIEW",
+          "message": "Some images look very dark. Please check image visibility and settings.",
+          "interval": {
+            "start_frame": 30,
+            "end_frame_inclusive": 35,
+            "start_s": 2.0,
+            "end_s_exclusive": 2.4,
+            "duration_s": 0.3999999999999999
+          },
+          "measurement_region": "full_frame_region_unavailable",
+          "authorized_clinical_warning": false,
+          "repeat_recommended": false
+        },
+        {
+          "reason_code": "EXPERIMENTAL_CONTRAST_REVIEW",
+          "message": "Image contrast may be low. Please check that the required view is visible.",
+          "interval": {
+            "start_frame": 0,
+            "end_frame_inclusive": 7,
+            "start_s": 0.0,
+            "end_s_exclusive": 0.5333333333333333,
+            "duration_s": 0.5333333333333333
+          },
+          "measurement_region": "full_frame_region_unavailable",
+          "authorized_clinical_warning": false,
+          "repeat_recommended": false
+        },
+        {
+          "reason_code": "EXPERIMENTAL_CONTRAST_REVIEW",
+          "message": "Image contrast may be low. Please check that the required view is visible.",
+          "interval": {
+            "start_frame": 36,
+            "end_frame_inclusive": 40,
+            "start_s": 2.4,
+            "end_s_exclusive": 2.7333333333333334,
+            "duration_s": 0.3333333333333335
+          },
+          "measurement_region": "full_frame_region_unavailable",
+          "authorized_clinical_warning": false,
+          "repeat_recommended": false
+        },
+        {
+          "reason_code": "EXPERIMENTAL_TEXTURE_REVIEW",
+          "message": "Some images have little texture. Please check that the required view is visible.",
+          "interval": {
+            "start_frame": 30,
+            "end_frame_inclusive": 35,
+            "start_s": 2.0,
+            "end_s_exclusive": 2.4,
+            "duration_s": 0.3999999999999999
+          },
+          "measurement_region": "full_frame_region_unavailable",
+          "authorized_clinical_warning": false,
+          "repeat_recommended": false
+        },
+        {
+          "reason_code": "EXPERIMENTAL_LOW_CHANGE_REVIEW",
+          "message": "Little image change was detected. Please check playback and sweep completeness.",
+          "interval": {
+            "start_frame": 32,
+            "end_frame_inclusive": 35,
+            "start_s": 2.1333333333333333,
+            "end_s_exclusive": 2.4,
+            "duration_s": 0.2666666666666666,
+            "supporting_intervals": [
+              {
+                "start_frame": 33,
+                "end_frame_inclusive": 34,
+                "start_s": 2.2,
+                "end_s_exclusive": 2.3333333333333335,
+                "duration_s": 0.1333333333333333,
+                "evidence_type": "OBSERVED_EXACT_PIXEL_REPEAT",
+                "interpretation": "Exact decoded repetition; freeze cause and clinical significance unknown"
+              },
+              {
+                "start_frame": 32,
+                "end_frame_inclusive": 35,
+                "start_s": 2.1333333333333333,
+                "end_s_exclusive": 2.4,
+                "duration_s": 0.2666666666666666,
+                "evidence_type": "CANDIDATE_RELATIVE_LOW_CHANGE"
+              }
+            ],
+            "evidence_type": "MIXED_OBSERVATION_AND_CANDIDATE",
+            "pair_evidence": [
+              {
+                "end_frame": 32,
+                "end_s": 2.1333333333333333,
+                "start_s": 2.0,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 33,
+                "end_s": 2.2,
+                "start_s": 2.0666666666666664,
+                "achieved_lag_s": 0.13333333333333375,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 34,
+                "end_s": 2.2666666666666666,
+                "start_s": 2.1333333333333333,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              },
+              {
+                "end_frame": 35,
+                "end_s": 2.3333333333333335,
+                "start_s": 2.2,
+                "achieved_lag_s": 0.1333333333333333,
+                "mae": 0.0
+              }
+            ]
+          },
+          "measurement_region": "full_frame_region_unavailable",
+          "authorized_clinical_warning": false,
+          "repeat_recommended": false
+        }
+      ],
+      "assessments": [
+        {
+          "issue": "darkness",
+          "method": "baseline",
+          "status": "CANDIDATE",
+          "event_count": 1,
+          "message": "Some images look very dark. Please check image visibility and settings.",
+          "reason": null
+        },
+        {
+          "issue": "brightness",
+          "method": "baseline",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "contrast",
+          "method": "fusion",
+          "status": "CANDIDATE",
+          "event_count": 2,
+          "message": "Image contrast may be low. Please check that the required view is visible.",
+          "reason": null
+        },
+        {
+          "issue": "detail",
+          "method": "fusion",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "texture",
+          "method": "adaptive",
+          "status": "CANDIDATE",
+          "event_count": 1,
+          "message": "Some images have little texture. Please check that the required view is visible.",
+          "reason": null
+        },
+        {
+          "issue": "low_change",
+          "method": "fusion",
+          "status": "CANDIDATE",
+          "event_count": 1,
+          "message": "Little image change was detected. Please check playback and sweep completeness.",
+          "reason": null
+        },
+        {
+          "issue": "rapid_change",
+          "method": "fusion",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "irregular_change",
+          "method": "fusion",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        }
+      ],
+      "automatic_repeat_sweep": false,
+      "clinical_pass_fail_enabled": false
+    },
+    "elapsed_two_runs_s": 0.462
+  },
+  {
+    "file": "whole_recording_blur.mp4",
+    "sha256": "7f2583b0e5e65e23c130e1b2e5e605f65e4e02f1838fb9d82c336685e7722081",
+    "deterministic_reanalysis": true,
+    "expected": {
+      "baseline_status": "MEASURED",
+      "schema_version": "1.2",
+      "frames": 180,
+      "duration_s": 12.0,
+      "region": "full_frame_region_unavailable",
+      "cone_status": "UNAVAILABLE",
+      "objective_recording_flags": [],
+      "nurse_review_flags": [],
+      "recording_assessment_notices": [
+        {
+          "reason_code": "IMAGE_REGION_UNAVAILABLE",
+          "message": "Imaging region could not be verified. Check the saved video and contact technical support if needed.",
+          "action": "QC_UNAVAILABLE",
+          "check_completed": false,
+          "measured_value": null,
+          "interval": null,
+          "intervals": [],
+          "technical_evidence": {
+            "region_status": "UNSUPPORTED",
+            "region_evidence": {
+              "status": "UNSUPPORTED",
+              "reason": "No reviewed region or supported pilot layout; full-frame measurements retained"
+            }
+          },
+          "repeat_recommended": false,
+          "limitations": [
+            "Noninterruptive availability notice, not a failed recording.",
+            "Full-frame checks remain available; unreviewed geometry cannot justify appearance alerts."
+          ]
+        }
+      ],
+      "cards": [],
+      "findings": [],
+      "assessments": [
+        {
+          "issue": "darkness",
+          "method": "baseline",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "brightness",
+          "method": "baseline",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "contrast",
+          "method": "fusion",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "detail",
+          "method": "fusion",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "texture",
+          "method": "adaptive",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "low_change",
+          "method": "fusion",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "rapid_change",
+          "method": "fusion",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        },
+        {
+          "issue": "irregular_change",
+          "method": "fusion",
+          "status": "NO_CANDIDATE_DETECTED",
+          "event_count": 0,
+          "message": "No candidate detected; adequacy is not established.",
+          "reason": null
+        }
+      ],
+      "automatic_repeat_sweep": false,
+      "clinical_pass_fail_enabled": false
+    },
+    "elapsed_two_runs_s": 0.414
+  }
+]

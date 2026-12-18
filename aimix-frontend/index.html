@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <title>AIMIX</title>
+
+  <script>
+    (function() {
+      var ua = navigator.userAgent;
+      var isAndroid = ua.indexOf('Android') > -1;
+      var isWebView = ua.indexOf('wv') > -1;
+
+      var chromeMatch = ua.match(/Chrome\/([0-9]+)/);
+
+      if (isAndroid && isWebView && chromeMatch && chromeMatch[1]) {
+        // Unified variable name here:
+        var webViewEngineVersion = parseInt(chromeMatch[1], 10);
+
+        var REQUIRED_VERSION = 111;
+
+        if (webViewEngineVersion < REQUIRED_VERSION) {
+          document.addEventListener('DOMContentLoaded', function() {
+
+            var root = document.getElementById('root');
+            if (root) root.style.display = 'none';
+
+            var warningDiv = document.createElement('div');
+            warningDiv.style.cssText = "position:fixed; top:0; left:0; width:100%; height:100%; background-color:#064e3b; color:white; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:30px; box-sizing:border-box; font-family:sans-serif; text-align:center; z-index:999999;";
+
+            warningDiv.innerHTML =
+              "<h1 style='margin-bottom:10px; font-size:28px;'>Update Required</h1>" +
+              "<p style='font-size:16px; line-height:1.5; margin-bottom:30px; opacity:0.9; max-width:80%; margin-left:auto; margin-right:auto;'>" +
+                "Your tablet's Android System WebView (Engine v" + webViewEngineVersion + ") is too old to run the AIMIX Clinical Pipeline safely.<br><br>" +
+                "We require version <b>" + REQUIRED_VERSION + "</b> or newer." +
+              "</p>" +
+              "<a href='market://details?id=com.google.android.webview' style='display:inline-block; background-color:white; color:#064e3b; padding:16px 32px; border-radius:50px; font-weight:900; font-size:16px; text-decoration:none; text-transform:uppercase; box-shadow:0 8px 15px rgba(0,0,0,0.2);'>" +
+                "Update in Play Store" +
+              "</a>" +
+              "<p style='font-size:12px; margin-top:25px; opacity:0.6;'>" +
+                "If the button doesn't work, manually search for 'Android System WebView' in your apps." +
+              "</p>";
+
+            document.body.appendChild(warningDiv);
+          });
+        }
+      }
+    })();
+  </script>
+</head>
+<body>
+<div id="root"></div>
+<script type="module" src="/src/main.jsx"></script>
+</body>
+</html>

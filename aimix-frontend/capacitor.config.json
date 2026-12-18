@@ -1,0 +1,16 @@
+{
+  "appId": "com.aimix.app",
+  "appName": "AIMIX",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "cleartext": true
+  },
+  "plugins": {
+    "StatusBar": {
+      "overlaysWebView": false,
+      "backgroundColor": "#064e3b",
+      "style": "DARK"
+    }
+  }
+}

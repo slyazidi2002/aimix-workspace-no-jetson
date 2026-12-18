@@ -1,0 +1,12 @@
+{
+  "enabled": true,
+  "nurse_review_enabled": true,
+  "nurse_issues": [
+    "darkness",
+    "brightness"
+  ],
+  "issue_methods": {
+    "darkness": "baseline",
+    "brightness": "baseline"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "sv3_sweep_sv3.1.onnx": {
+    "sha256": "f40a3ae1153ee50236b7490dc25ebe5758f76df8cc410a42d5361fd7f15b4400",
+    "bytes": 23342924
+  },
+  "sv3_heads_only_sv3.1.onnx": {
+    "sha256": "000d1be31daef9a9d71168e2597a105ab4dca885a523625540c2546839ab15e7",
+    "bytes": 9963564
+  },
+  "parity_reference_io.npz": {
+    "sha256": "a228bb7a815060976155855fed8f953458acc6e361701647f96ee28a0b4b0683",
+    "bytes": 986322
+  },
+  "sv3_normalization_stats.json": {
+    "sha256": "a10505a808f2baa6921c48e5f5b3c12d52e027f599c807436d9ff0c5704e55a9",
+    "bytes": 2388
+  },
+  "README_ENGINEER_sv3.md": {
+    "sha256": "80618953f71fae0c3fab9e800996939ad5735bf74d30a161cdfd878a8d70a266",
+    "bytes": 13385
+  },
+  "bench_sv3.py": {
+    "sha256": "b7ad08cc0114856e53e841bb1cfeb3053cd0a1582d969fc4d6aa5a498d8fe988",
+    "bytes": 3937
+  },
+  "intergrowth21_hadlock_efw_standard.csv": {
+    "sha256": "fca10ef00dfd99e289a5b990c18fc8c3c1957e4e93aaf6f459d5c441e8756294",
+    "bytes": 14073
+  },
+  "ondevice_runner_sv3.py": {
+    "sha256": "217aa80d0e042803a2ec9cae1e0189aa5172ad1ecfddf7cd18ed1f8aa85be831",
+    "bytes": 7927
+  }
+}

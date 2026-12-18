@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "candidate_version": "0.2.3.dev6",
+  "appearance": {
+    "darkness": {
+      "reason_code": "IMAGE_DARKNESS_EXPERIMENTAL_REVIEW",
+      "message": "Image appears too dark. Check gain and image visibility. Repeat if the problem persists.",
+      "suggested_check": "Check image visibility and gain.",
+      "conditional_repeat": "Repeat only if the visibility problem persists.",
+      "family": "visibility",
+      "promotion_status": "RETAINED_BASELINE_SUPERVISED_ONLY",
+      "eligible_nurse_methods": [
+        "baseline"
+      ]
+    },
+    "brightness": {
+      "reason_code": "IMAGE_BRIGHTNESS_EXPERIMENTAL_REVIEW",
+      "message": "Image appears too bright. Check gain and image visibility. Repeat if the problem persists.",
+      "suggested_check": "Check image visibility and gain.",
+      "conditional_repeat": "Repeat only if the visibility problem persists.",
+      "family": "visibility",
+      "promotion_status": "RETAINED_BASELINE_SUPERVISED_ONLY",
+      "eligible_nurse_methods": [
+        "baseline"
+      ]
+    },
+    "contrast": {
+      "reason_code": "IMAGE_CONTRAST_EXPERIMENTAL_REVIEW",
+      "message": "Image contrast may be low. Check image settings and visibility. Repeat if needed.",
+      "suggested_check": "Check image settings and visibility.",
+      "conditional_repeat": "Repeat only if review identifies an unresolved visibility problem.",
+      "family": "visibility",
+      "promotion_status": "RESEARCH_ONLY_NOT_PROMOTED",
+      "eligible_nurse_methods": []
+    },
+    "detail": {
+      "reason_code": "IMAGE_DETAIL_EXPERIMENTAL_REVIEW",
+      "message": "Image detail may be unclear. Check image clarity. Repeat if needed.",
+      "suggested_check": "Check image clarity.",
+      "conditional_repeat": "Repeat only if needed after reviewing image clarity.",
+      "family": "visibility",
+      "promotion_status": "RESEARCH_ONLY_NOT_PROMOTED",
+      "eligible_nurse_methods": []
+    },
+    "low_change": {
+      "reason_code": "IMAGE_LOW_CHANGE_EXPERIMENTAL_REVIEW",
+      "message": "Little image change detected. Check that imaging is live and the full sweep was recorded.",
+      "suggested_check": "Check live imaging and recording completeness.",
+      "conditional_repeat": "Repeat only if live recording or protocol completeness was not achieved.",
+      "family": "temporal",
+      "promotion_status": "RESEARCH_ONLY_NOT_PROMOTED",
+      "eligible_nurse_methods": []
+    },
+    "rapid_change": {
+      "reason_code": "IMAGE_RAPID_CHANGE_EXPERIMENTAL_REVIEW",
+      "message": "Image changes rapidly. Check sweep speed and clarity. Repeat if needed.",
+      "suggested_check": "Check the recorded sweep and image clarity; pixel change is not probe speed.",
+      "conditional_repeat": "Repeat only if review establishes a need.",
+      "family": "temporal",
+      "promotion_status": "RESEARCH_ONLY_NOT_PROMOTED",
+      "eligible_nurse_methods": []
+    },
+    "irregular_change": {
+      "reason_code": "IMAGE_IRREGULAR_CHANGE_EXPERIMENTAL_REVIEW",
+      "message": "Uneven image changes detected. Check sweep continuity.",
+      "suggested_check": "Check recording continuity.",
+      "conditional_repeat": "Repeat only if review establishes a need.",
+      "family": "temporal",
+      "promotion_status": "RESEARCH_ONLY_NOT_PROMOTED",
+      "eligible_nurse_methods": []
+    },
+    "texture": {
+      "reason_code": "IMAGE_LOW_TEXTURE_RESEARCH",
+      "message": "Low texture measurement; research evidence only.",
+      "suggested_check": "No standalone nurse action.",
+      "conditional_repeat": "No repeat recommendation.",
+      "family": "visibility",
+      "promotion_status": "RESEARCH_ONLY_NOT_PROMOTED",
+      "eligible_nurse_methods": []
+    }
+  },
+  "objective_and_availability_source": "Pinned genaimix_qc.nurse.build_decision; actual flags/notices retain message,evidence,interval,limitations. See reports/software_baseline_capabilities.json for reproduced outputs.",
+  "activation": "Only darkness/brightness baseline opt-in with source-bound reviewedfield. Othercatalogentries notauthorized nursealerts.",
+  "empty_findings": "No clinical adequacy conclusion",
+  "notice_rendering": "Noninterruptive; merge redundantregionavailability wording retainingreasoncodes. Nevercoerce unavailable into failedscan."
+}

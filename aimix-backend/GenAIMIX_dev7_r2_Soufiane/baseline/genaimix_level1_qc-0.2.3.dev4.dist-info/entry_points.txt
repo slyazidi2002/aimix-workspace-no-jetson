@@ -1,0 +1,3 @@
+[console_scripts]
+genaimix-qc = genaimix_qc.cli:main
+genaimix-qc-after-save = genaimix_qc.worker:main

@@ -1,0 +1,219 @@
+{
+  "model_version": "fetal_position_v0.2",
+  "embedding_backbone": "mobile_fetalclip",
+  "embedding_dim": 512,
+  "image_encoder": "mobilefetalclip.onnx (unchanged from v0.1)",
+  "black_frame_mean_threshold": 10.0,
+  "min_frames_per_sweep": 5,
+  "frames_per_sweep": 24,
+  "segments": 5,
+  "map_bins": 10,
+  "grid": 5,
+  "map_classes": [
+    "head",
+    "spine"
+  ],
+  "text_classes": [
+    "head",
+    "abdomen",
+    "thorax",
+    "femur",
+    "spine"
+  ],
+  "sweep_order": "V1..VK then H1..HK (K = 5 or 3); repeated sweep -> last recording",
+  "path_by_sweeps": {
+    "10": "5x5",
+    "6": "3x3"
+  },
+  "paths": {
+    "5x5": {
+      "sweeps": "10 sweeps (V1-V5, H1-H5)",
+      "parts": [
+        "segment5",
+        "spinemap_headspine"
+      ],
+      "fusion": "sigmoid(mean of part log-odds)",
+      "threshold": 0.018663621641138724,
+      "threshold_rule": "PLAN.md N1n: K-th non-cephalic OOF visit caught, threshold midway (log-odds) to the next lower score",
+      "trained_on": {
+        "visits": 808,
+        "non_cephalic": 79,
+        "by_protocol": {
+          "5x5": {
+            "visits": 808,
+            "non_cephalic": 79
+          }
+        },
+        "by_site": {
+          "BARCELONA": {
+            "visits": 293,
+            "non_cephalic": 44
+          },
+          "RABAI": {
+            "visits": 515,
+            "non_cephalic": 35
+          }
+        }
+      },
+      "oof_on_this_path": {
+        "visits": 808,
+        "non_cephalic": 79,
+        "AP": 0.8284721620632772,
+        "AUROC": 0.9497664565643938,
+        "sensitivity": 0.6835443037974683,
+        "specificity": 0.9917695473251029,
+        "precision": 0.9,
+        "AP_GA28": 0.7581862810296214,
+        "visits_GA28": 752,
+        "non_cephalic_GA28": 60
+      },
+      "tradeoff_oof": [
+        {
+          "target_sensitivity": 0.8,
+          "threshold": 0.1485141528648433,
+          "sensitivity_oof": 0.810126582278481,
+          "specificity_oof": 0.9711934156378601,
+          "precision_oof": 0.7529411764705882,
+          "non_cephalic_caught": "64/79",
+          "false_alarms": "21/729"
+        },
+        {
+          "target_sensitivity": 0.85,
+          "threshold": 0.05471753489649964,
+          "sensitivity_oof": 0.8607594936708861,
+          "specificity_oof": 0.9615912208504801,
+          "precision_oof": 0.7083333333333334,
+          "non_cephalic_caught": "68/79",
+          "false_alarms": "28/729"
+        },
+        {
+          "target_sensitivity": 0.9,
+          "threshold": 0.007866701397077852,
+          "sensitivity_oof": 0.9113924050632911,
+          "specificity_oof": 0.8916323731138546,
+          "precision_oof": 0.4768211920529801,
+          "non_cephalic_caught": "72/79",
+          "false_alarms": "79/729"
+        },
+        {
+          "target_sensitivity": 0.95,
+          "threshold": 0.0004971903168455523,
+          "sensitivity_oof": 0.9620253164556962,
+          "specificity_oof": 0.5212620027434842,
+          "precision_oof": 0.17882352941176471,
+          "non_cephalic_caught": "76/79",
+          "false_alarms": "349/729"
+        }
+      ],
+      "threshold_f1_oof": 0.5213708578332962,
+      "threshold_non_cephalic": 0.5213708578332962,
+      "oof_at_threshold": {
+        "caught": "71/79",
+        "sensitivity": 0.8987341772151899,
+        "false_alarms": "47/729",
+        "specificity": 0.9355281207133059,
+        "precision": 0.6016949152542372,
+        "caught_GA28": "52/60"
+      }
+    },
+    "3x3": {
+      "sweeps": "6 sweeps (V1-V3, H1-H3)",
+      "parts": [
+        "pa_emb5",
+        "pa_map5"
+      ],
+      "fusion": "sigmoid(mean of part log-odds)",
+      "threshold": 0.19645495515361672,
+      "threshold_rule": "PLAN.md N1n: K-th non-cephalic OOF visit caught, threshold midway (log-odds) to the next lower score",
+      "trained_on": {
+        "visits": 1246,
+        "non_cephalic": 228,
+        "by_protocol": {
+          "3x3": {
+            "visits": 438,
+            "non_cephalic": 149
+          },
+          "5x5": {
+            "visits": 808,
+            "non_cephalic": 79
+          }
+        },
+        "by_site": {
+          "BARCELONA": {
+            "visits": 715,
+            "non_cephalic": 191
+          },
+          "RABAI": {
+            "visits": 531,
+            "non_cephalic": 37
+          }
+        }
+      },
+      "oof_on_this_path": {
+        "visits": 438,
+        "non_cephalic": 149,
+        "AP": 0.7565539893809629,
+        "AUROC": 0.8750145142936764,
+        "sensitivity": 0.7919463087248322,
+        "specificity": 0.889273356401384,
+        "precision": 0.7866666666666666,
+        "AP_GA28": 0.5990338164251208,
+        "visits_GA28": 24,
+        "non_cephalic_GA28": 3
+      },
+      "tradeoff_oof": [
+        {
+          "target_sensitivity": 0.8,
+          "threshold": 0.3640009676537913,
+          "sensitivity_oof": 0.8053691275167785,
+          "specificity_oof": 0.8754325259515571,
+          "precision_oof": 0.7692307692307693,
+          "non_cephalic_caught": "120/149",
+          "false_alarms": "36/289"
+        },
+        {
+          "target_sensitivity": 0.85,
+          "threshold": 0.10101446959378625,
+          "sensitivity_oof": 0.8523489932885906,
+          "specificity_oof": 0.740484429065744,
+          "precision_oof": 0.6287128712871287,
+          "non_cephalic_caught": "127/149",
+          "false_alarms": "75/289"
+        },
+        {
+          "target_sensitivity": 0.9,
+          "threshold": 0.033755199770238734,
+          "sensitivity_oof": 0.9060402684563759,
+          "specificity_oof": 0.5951557093425606,
+          "precision_oof": 0.5357142857142857,
+          "non_cephalic_caught": "135/149",
+          "false_alarms": "117/289"
+        },
+        {
+          "target_sensitivity": 0.95,
+          "threshold": 0.012094336853380827,
+          "sensitivity_oof": 0.9530201342281879,
+          "specificity_oof": 0.4809688581314879,
+          "precision_oof": 0.4863013698630137,
+          "non_cephalic_caught": "142/149",
+          "false_alarms": "150/289"
+        }
+      ],
+      "threshold_f1_oof": 0.3857982531386872,
+      "threshold_non_cephalic": 0.3857982531386872,
+      "oof_at_threshold": {
+        "caught": "125/149",
+        "sensitivity": 0.8389261744966443,
+        "false_alarms": "49/289",
+        "specificity": 0.8304498269896193,
+        "precision": 0.7183908045977011,
+        "caught_GA28": "1/3"
+      }
+    }
+  },
+  "operating_point": {
+    "rule": "PLAN.md N1n: K-th non-cephalic OOF visit caught, threshold midway (log-odds) to the next lower score",
+    "chosen": "2026-10-07, by the user, after the first test look; thresholds from training OOF only",
+    "levels": "score >= threshold_non_cephalic: non-cephalic; >= threshold: check presentation; else cephalic"
+  }
+}

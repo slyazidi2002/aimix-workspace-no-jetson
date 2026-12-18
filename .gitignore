@@ -1,0 +1,67 @@
+# ---------------------------------------------------------------- large files
+# AI model weights (ONNX, LLM, PyTorch...)
+*.onnx
+*.onnx.data
+*.ort
+*.gguf
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.tflite
+*.h5
+
+# numpy arrays (model constants, test vectors, the numpy KB: kb_numpy/ is rebuilt by tools/build_kb_numpy.py)
+*.npy
+*.npz
+
+# llama.cpp binaries and the downloaded Qwen models (4+ GB)
+llm_android/
+*.so
+*.so.*
+
+# ChromaDB knowledge base (~420 MB) and other databases
+aimix-backend/chroma_db/
+*.sqlite3
+*.sqlite
+*.db
+
+# Python wheels downloaded for offline installs (~200 MB)
+wheelhouse/
+*.whl
+
+# ---------------------------------------------------------------- exam / patient data (never commit)
+# Videos and DICOM sweeps, including test clips
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.dcm
+*.dicom
+# Exam folders written by the backend and exported exams (e.g. KE-xxxxxxx_YYYY-MM-DD/)
+temp_sessions/
+aimix-backend/ga_efw_model_cdss/results/deploy/export/KE-*/
+decoded/
+
+# ---------------------------------------------------------------- build outputs and caches
+node_modules/
+dist/
+build/
+.gradle/
+*.apk
+*.aab
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.log
+
+# ---------------------------------------------------------------- local / editor
+.claude/settings.local.json
+local.properties
+.env
+.env.*
+.DS_Store
+.idea/
+.vscode/

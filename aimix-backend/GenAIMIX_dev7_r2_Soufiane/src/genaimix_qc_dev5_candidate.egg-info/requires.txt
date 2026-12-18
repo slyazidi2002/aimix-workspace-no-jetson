@@ -1,0 +1,4 @@
+genaimix-level1-qc==0.2.3.dev4
+
+[validation]
+jsonschema<5,>=4

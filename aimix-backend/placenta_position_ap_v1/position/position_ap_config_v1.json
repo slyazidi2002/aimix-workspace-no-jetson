@@ -1,0 +1,24 @@
+{
+  "model_config": {
+    "dropout": 0.2,
+    "frame_chunk_size": 8,
+    "frames_per_sweep": 4,
+    "image_size": [
+      224,
+      224
+    ],
+    "max_sweeps": 10
+  },
+  "selector_config": {
+    "top_k": 16,
+    "smooth_window": 5,
+    "min_gap": 3,
+    "resize_backend": "torch",
+    "selector_config_id": "20ed52385bd0",
+    "selector_onnx_sha256": "ccaabc40d5ab5dec10330dc891dbb5569654f10cbeb81f816a23da20c9ea6870"
+  },
+  "class_mapping": {
+    "0": "anterior",
+    "1": "posterior"
+  }
+}

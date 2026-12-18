@@ -1,0 +1,90 @@
+{
+  "version": "0.2.3.dev7",
+  "channel": "experimental_preview.cards",
+  "authorized_warning": false,
+  "automatic_repeat": false,
+  "repeat_recommended": false,
+  "clinical_validation": "NONE",
+  "engine_settings": {
+    "relative_z": 3.0,
+    "minimum_seconds": 0.2,
+    "brightness_scale_floor": 5.0,
+    "timing_gap_factor": 3.0
+  },
+  "appearance_rules": {
+    "dark_mean_max": 20.0,
+    "dark_p95_max": 80.0,
+    "dark_coverage_min": 0.75,
+    "bright_mean_min": 200.0,
+    "bright_p5_min": 80.0,
+    "bright_coverage_min": 0.25,
+    "dip_mean_max": 35.0,
+    "dip_p95_max": 120.0,
+    "dip_coverage_min": 0.5,
+    "rise_mean_min": 160.0,
+    "rise_p5_min": 40.0,
+    "rise_coverage_min": 0.1,
+    "persistent_min_seconds": 1.0,
+    "change_min_seconds": 0.2,
+    "relative_z": 3.0,
+    "relative_scale_floor": 5.0
+  },
+  "messages": [
+    {
+      "issue": "darkness",
+      "reason_code": "EXPERIMENTAL_DARKNESS_REVIEW",
+      "selected_method": "baseline",
+      "label": "Experimental QC",
+      "message": "Some images look very dark. Please check image visibility and settings."
+    },
+    {
+      "issue": "brightness",
+      "reason_code": "EXPERIMENTAL_BRIGHTNESS_REVIEW",
+      "selected_method": "baseline",
+      "label": "Experimental QC",
+      "message": "Some images look very bright. Please check image visibility and settings."
+    },
+    {
+      "issue": "contrast",
+      "reason_code": "EXPERIMENTAL_CONTRAST_REVIEW",
+      "selected_method": "fusion",
+      "label": "Experimental QC",
+      "message": "Image contrast may be low. Please check that the required view is visible."
+    },
+    {
+      "issue": "detail",
+      "reason_code": "EXPERIMENTAL_DETAIL_REVIEW",
+      "selected_method": "fusion",
+      "label": "Experimental QC",
+      "message": "Image detail may be unclear. Please review image clarity."
+    },
+    {
+      "issue": "texture",
+      "reason_code": "EXPERIMENTAL_TEXTURE_REVIEW",
+      "selected_method": "adaptive",
+      "label": "Experimental QC",
+      "message": "Some images have little texture. Please check that the required view is visible."
+    },
+    {
+      "issue": "low_change",
+      "reason_code": "EXPERIMENTAL_LOW_CHANGE_REVIEW",
+      "selected_method": "fusion",
+      "label": "Experimental QC",
+      "message": "Little image change was detected. Please check playback and sweep completeness."
+    },
+    {
+      "issue": "rapid_change",
+      "reason_code": "EXPERIMENTAL_RAPID_CHANGE_REVIEW",
+      "selected_method": "fusion",
+      "label": "Experimental QC",
+      "message": "The image changes quickly. Please review this section for clarity."
+    },
+    {
+      "issue": "irregular_change",
+      "reason_code": "EXPERIMENTAL_IRREGULAR_CHANGE_REVIEW",
+      "selected_method": "fusion",
+      "label": "Experimental QC",
+      "message": "The image changes unevenly. Please check recording continuity."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genaimix-qc-dev5-candidate"
+version = "0.2.3.dev7"
+description = "Dev7 experimental fixed-region QC with preserved dev6 decisions"
+requires-python = ">=3.10"
+dependencies = ["genaimix-level1-qc==0.2.3.dev4"]
+
+[project.optional-dependencies]
+validation = ["jsonschema>=4,<5"]
+
+[project.scripts]
+genaimix-qc-dev5 = "genaimix_qc_dev5.cli:main"
+genaimix-qc-dev5-after-save = "genaimix_qc_dev5.worker:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+genaimix_qc_dev5 = ["report.schema.json", "catalog.json"]

@@ -1,0 +1,797 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:genaimix:level1-qc:report:1.2",
+  "title": "GenAIMIX report 1.2 envelope and evidence summary",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "package_version",
+    "status",
+    "clinical_status",
+    "clinical_pass_fail_enabled",
+    "automatic_repeat_sweep",
+    "evidence_summary"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.2"
+    },
+    "package_version": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "MEASURED",
+        "PARTIAL",
+        "ERROR",
+        "UNSUPPORTED"
+      ]
+    },
+    "clinical_status": {
+      "const": "UNKNOWN"
+    },
+    "clinical_pass_fail_enabled": {
+      "const": false
+    },
+    "automatic_repeat_sweep": {
+      "const": false
+    },
+    "evidence_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "OBSERVED",
+        "CANDIDATE",
+        "UNCERTAIN",
+        "interpretation"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "interpretation": {
+          "type": "string"
+        },
+        "OBSERVED": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/finding"
+          }
+        },
+        "CANDIDATE": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/finding"
+          }
+        },
+        "UNCERTAIN": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/finding"
+          }
+        }
+      }
+    },
+    "nurse_decision": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/nurse_decision_v1"
+        },
+        {
+          "type": "object",
+          "required": [
+            "schema_version",
+            "status",
+            "flags",
+            "checks",
+            "notices",
+            "protocol",
+            "appearance_alerts_enabled",
+            "automatic_repeat_sweep",
+            "clinical_adequacy",
+            "repeat_recommended"
+          ],
+          "properties": {
+            "schema_version": {
+              "const": "2.0"
+            },
+            "status": {
+              "enum": [
+                "RECORDING_PROBLEM",
+                "REVIEW_RECORDING",
+                "NO_ACTIONABLE_ISSUE_DETECTED",
+                "QC_UNAVAILABLE"
+              ]
+            },
+            "flags": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/recording_flag"
+              }
+            },
+            "checks": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/recording_flag"
+              }
+            },
+            "notices": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/recording_flag"
+              }
+            },
+            "appearance_alerts_enabled": {
+              "const": false
+            },
+            "automatic_repeat_sweep": {
+              "const": false
+            },
+            "clinical_adequacy": {
+              "const": "NOT_ASSESSED"
+            },
+            "repeat_recommended": {
+              "type": "boolean"
+            },
+            "protocol": {
+              "type": "object",
+              "required": [
+                "id",
+                "minimum_duration_s",
+                "applies",
+                "source",
+                "applicability_source"
+              ],
+              "properties": {
+                "minimum_duration_s": {
+                  "const": 10.0
+                },
+                "applies": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "schema_version",
+            "status",
+            "flags",
+            "checks",
+            "notices",
+            "protocol",
+            "appearance_alerts_enabled",
+            "automatic_repeat_sweep",
+            "clinical_adequacy",
+            "repeat_recommended"
+          ],
+          "properties": {
+            "schema_version": {
+              "const": "2.1"
+            },
+            "status": {
+              "enum": [
+                "RECORDING_PROBLEM",
+                "REVIEW_RECORDING",
+                "NO_ACTIONABLE_ISSUE_DETECTED",
+                "QC_UNAVAILABLE"
+              ]
+            },
+            "flags": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/recording_flag"
+              }
+            },
+            "checks": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/recording_flag"
+              }
+            },
+            "notices": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/recording_flag"
+              }
+            },
+            "appearance_alerts_enabled": {
+              "const": true
+            },
+            "automatic_repeat_sweep": {
+              "const": false
+            },
+            "clinical_adequacy": {
+              "const": "NOT_ASSESSED"
+            },
+            "repeat_recommended": {
+              "type": "boolean"
+            },
+            "protocol": {
+              "type": "object",
+              "required": [
+                "id",
+                "minimum_duration_s",
+                "applies",
+                "source",
+                "applicability_source"
+              ],
+              "properties": {
+                "minimum_duration_s": {
+                  "const": 10.0
+                },
+                "applies": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "research_preview": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "nurse_alerts_enabled",
+        "grouped_events",
+        "persistence_profiles",
+        "limitations"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "nurse_alerts_enabled": {
+          "const": false
+        },
+        "grouped_events": {
+          "type": "array"
+        },
+        "persistence_profiles": {
+          "type": "array"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "appearance_review": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "enabled",
+        "status",
+        "rule_id",
+        "events",
+        "limitations"
+      ],
+      "properties": {
+        "darkness_method": {
+          "enum": ["hybrid_v1", "intensity_persistence_v1"]
+        },
+        "brightness_method": {
+          "enum": ["hybrid_v1", "intensity_hybrid_v1"]
+        },
+        "schema_version": {
+          "const": "1.0"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "status": {
+          "enum": [
+            "DISABLED",
+            "UNAVAILABLE",
+            "EXPERIMENTAL"
+          ]
+        },
+        "rule_id": {
+          "const": "visibility-review-v1"
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "reason_code",
+              "interval",
+              "branches",
+              "measurement_ranges",
+              "validation_status",
+              "cause"
+            ],
+            "properties": {
+              "reason_code": {
+                "enum": [
+                  "IMAGE_VERY_DARK_REVIEW",
+                  "IMAGE_VERY_BRIGHT_REVIEW"
+                ]
+              },
+              "validation_status": {
+                "const": "EXPERIMENTAL_UNVALIDATED"
+              },
+              "cause": {
+                "const": "UNKNOWN"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "scope",
+        "measurements",
+        "interval",
+        "source",
+        "limitations"
+      ],
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "measurements": {
+          "type": "object"
+        },
+        "source": {
+          "type": "string"
+        },
+        "limitations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "interval": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "required": [
+            "start_frame",
+            "end_frame_inclusive",
+            "start_s",
+            "end_s_exclusive",
+            "duration_s"
+          ],
+          "properties": {
+            "start_frame": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "end_frame_inclusive": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "start_s": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "end_s_exclusive": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "duration_s": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "recording_flag": {
+      "type": "object",
+      "required": [
+        "reason_code",
+        "message",
+        "action",
+        "check_completed",
+        "measured_value",
+        "interval",
+        "intervals",
+        "technical_evidence",
+        "limitations",
+        "repeat_recommended"
+      ],
+      "properties": {
+        "reason_code": {
+          "enum": [
+            "VIDEO_DECODING_FAILED",
+            "QC_UNAVAILABLE",
+            "RECORDING_READ_COMPLETED",
+            "DURATION_UNAVAILABLE",
+            "RECORDING_TOO_SHORT",
+            "MINIMUM_DURATION_MET",
+            "DURATION_PROTOCOL_NOT_APPLICABLE",
+            "DURATION_PROTOCOL_UNSPECIFIED",
+            "BLANK_IMAGES_DETECTED",
+            "REPEATED_IMAGES_DETECTED",
+            "IMAGE_REGION_UNAVAILABLE",
+            "NATIVE_PIXEL_CHECK_UNAVAILABLE",
+            "IMAGE_VERY_DARK_REVIEW",
+            "IMAGE_VERY_BRIGHT_REVIEW",
+            "APPEARANCE_REVIEW_UNAVAILABLE"
+          ]
+        },
+        "message": {
+          "type": "string"
+        },
+        "action": {
+          "enum": [
+            "RECORDING_PROBLEM",
+            "REVIEW_RECORDING",
+            "NO_ACTIONABLE_ISSUE_DETECTED",
+            "QC_UNAVAILABLE"
+          ]
+        },
+        "check_completed": {
+          "type": "boolean"
+        },
+        "measured_value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "interval": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "start_frame": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "end_frame_inclusive": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "start_s": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "end_s_exclusive": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "duration_s": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "intervals": {
+          "type": "array",
+          "items": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "start_frame": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "end_frame_inclusive": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "start_s": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "end_s_exclusive": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "duration_s": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "technical_evidence": {
+          "type": "object"
+        },
+        "limitations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "repeat_recommended": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "reason_code": {
+                "enum": [
+                  "IMAGE_VERY_DARK_REVIEW",
+                  "IMAGE_VERY_BRIGHT_REVIEW"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "action": {
+                "const": "REVIEW_RECORDING"
+              },
+              "repeat_recommended": {
+                "const": false
+              },
+              "technical_evidence": {
+                "type": "object",
+                "required": [
+                  "validation_status",
+                  "uncertainty",
+                  "scope",
+                  "events",
+                  "rules"
+                ],
+                "properties": {
+                  "validation_status": {
+                    "const": "EXPERIMENTAL_UNVALIDATED"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "recording_flag_v1": {
+      "type": "object",
+      "required": [
+        "reason_code",
+        "message",
+        "action",
+        "check_completed",
+        "measured_value",
+        "interval",
+        "technical_evidence"
+      ],
+      "properties": {
+        "reason_code": {
+          "enum": [
+            "VIDEO_DECODING_FAILED",
+            "QC_UNAVAILABLE",
+            "RECORDING_READ_COMPLETED",
+            "DURATION_UNAVAILABLE",
+            "RECORDING_TOO_SHORT",
+            "MINIMUM_DURATION_MET"
+          ]
+        },
+        "message": {
+          "type": "string"
+        },
+        "action": {
+          "enum": [
+            "INFORMATION",
+            "REVIEW_RECORDING",
+            "REPEAT_PER_PROTOCOL",
+            "QC_UNAVAILABLE"
+          ]
+        },
+        "check_completed": {
+          "type": "boolean"
+        },
+        "measured_value": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "interval": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "technical_evidence": {
+          "type": "object"
+        }
+      }
+    },
+    "nurse_decision_v1": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "status",
+        "flags",
+        "checks",
+        "protocol",
+        "appearance_alerts_enabled",
+        "automatic_repeat_sweep",
+        "clinical_adequacy"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "status": {
+          "enum": [
+            "QC_UNAVAILABLE",
+            "REVIEW_RECORDING",
+            "REPEAT_PER_PROTOCOL",
+            "RECORDING_CHECKS_COMPLETED"
+          ]
+        },
+        "flags": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/recording_flag_v1"
+          }
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/recording_flag_v1"
+          }
+        },
+        "appearance_alerts_enabled": {
+          "const": false
+        },
+        "automatic_repeat_sweep": {
+          "const": false
+        },
+        "clinical_adequacy": {
+          "const": "NOT_ASSESSED"
+        },
+        "protocol": {
+          "type": "object"
+        }
+      }
+    }
+  },
+  "additionalProperties": true,
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "nurse_decision"
+        ],
+        "properties": {
+          "nurse_decision": {
+            "properties": {
+              "appearance_alerts_enabled": {
+                "const": true
+              }
+            },
+            "required": [
+              "appearance_alerts_enabled"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "appearance_review",
+          "effective_research_settings"
+        ],
+        "properties": {
+          "appearance_review": {
+            "properties": {
+              "enabled": {
+                "const": true
+              }
+            }
+          },
+          "effective_research_settings": {
+            "required": [
+              "appearance_review_enabled"
+            ],
+            "properties": {
+              "appearance_review_enabled": {
+                "const": true
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "nurse_decision"
+        ],
+        "properties": {
+          "nurse_decision": {
+            "required": [
+              "appearance_alerts_enabled"
+            ],
+            "properties": {
+              "appearance_alerts_enabled": {
+                "const": false
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "nurse_decision": {
+            "properties": {
+              "flags": {
+                "items": {
+                  "properties": {
+                    "reason_code": {
+                      "not": {
+                        "enum": [
+                          "IMAGE_VERY_DARK_REVIEW",
+                          "IMAGE_VERY_BRIGHT_REVIEW"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

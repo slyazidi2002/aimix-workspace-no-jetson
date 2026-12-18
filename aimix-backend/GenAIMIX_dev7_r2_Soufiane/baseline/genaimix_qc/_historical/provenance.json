@@ -1,0 +1,22 @@
+[
+  {
+    "source": "lumify_qc.py",
+    "vendored_file": "lumify_qc.py",
+    "sha256": "2f44f188a0b336934cfbab3b6bf451f7fe0c2352162ba8aec73bef3db6a1649c"
+  },
+  {
+    "source": "vscan_mp4_qc.py",
+    "vendored_file": "vscan_mp4_qc.py",
+    "sha256": "3dbca27b307732f6e233fcc8a83ff8dbe5bf476180d11f7f19a15ee6885608ea"
+  },
+  {
+    "source": "wp5_thresholds_lumify_wp5.csv",
+    "vendored_file": "wp5_thresholds_lumify_wp5.csv",
+    "sha256": "5c912806a0d4c1d4ec34f7077c871f2551ff228114c6c40d2a4d1ac730999e7f"
+  },
+  {
+    "source": "vscan_converted_mp4_thresholds.csv",
+    "vendored_file": "vscan_converted_mp4_thresholds.csv",
+    "sha256": "5836bacc6cd49e6016d86ba1034b3da5e63b7053cb9a9e9b98fcc3093acbbcd4"
+  }
+]
